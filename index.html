@@ -38,10 +38,7 @@
       --line: #2B2F38;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-    }
+    * { box-sizing: border-box; margin: 0; }
 
     html {
       scroll-behavior: smooth;
@@ -56,36 +53,13 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3 {
-      font-family: var(--font-d);
-      line-height: 1.15;
-      font-weight: 700;
-    }
+    h1, h2, h3 { font-family: var(--font-d); line-height: 1.15; font-weight: 700; }
+    h1 { font-size: clamp(2.1rem, 8vw, 3.6rem); max-width: 16ch; }
+    h2 { font-size: clamp(1.7rem, 5.5vw, 2.5rem); margin-bottom: 0.5rem; }
+    h3 { font-size: 1.25rem; margin-bottom: 0.35rem; }
+    p { color: var(--muted); }
 
-    h1 {
-      font-size: clamp(2.1rem, 8vw, 3.6rem);
-      max-width: 16ch;
-    }
-
-    h2 {
-      font-size: clamp(1.7rem, 5.5vw, 2.5rem);
-      margin-bottom: 0.5rem;
-    }
-
-    h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.35rem;
-    }
-
-    p {
-      color: var(--muted);
-    }
-
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
     header.topbar {
       display: flex;
@@ -96,11 +70,7 @@
       padding-bottom: 8px;
     }
 
-    .brand {
-      font: 700 1.2rem var(--font-d);
-      color: var(--ink);
-      text-decoration: none;
-    }
+    .brand { font: 700 1.2rem var(--font-d); color: var(--ink); text-decoration: none; }
 
     .theme-btn {
       min-height: 38px;
@@ -113,9 +83,7 @@
       cursor: pointer;
     }
 
-    section {
-      padding: 60px 0;
-    }
+    section { padding: 60px 0; }
 
     .btn {
       display: inline-flex;
@@ -130,49 +98,20 @@
       text-decoration: none;
       border: 0;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
 
-    .btn.ghost {
-      background: transparent;
-      color: var(--ink);
-      border: 1.5px solid var(--ink);
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 3px;
-    }
-
-    .hero {
-      display: grid;
-      gap: 36px;
-      align-items: center;
-      padding-top: 32px;
-    }
-
-    .hero p.sub {
-      font-size: 1.08rem;
-      margin: 18px 0 24px;
-      max-width: 48ch;
-    }
-
-    .hero .note {
-      font-size: 0.9rem;
-      margin-top: 12px;
-    }
+    .hero { display: grid; gap: 36px; align-items: center; padding-top: 32px; }
+    .hero p.sub { font-size: 1.08rem; margin: 18px 0 24px; max-width: 48ch; }
+    .hero .note { font-size: 0.9rem; margin-top: 12px; }
 
     @media (min-width: 860px) {
-      .hero {
-        grid-template-columns: 1.15fr 0.85fr;
-      }
+      .hero { grid-template-columns: 1.15fr 0.85fr; }
     }
 
-    /* Moldura celular e comparador */
     .phone {
       width: min(295px, 80vw);
       margin: 0 auto;
@@ -192,36 +131,26 @@
       background: #0F172A;
     }
 
-    .cmp.wide {
-      aspect-ratio: 4 / 3;
-      border-radius: 16px;
-    }
+    .cmp.wide { aspect-ratio: 4 / 3; border-radius: 16px; }
 
-    .layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-    }
-
-    .layer img,
-    .layer video {
+    .layer { position: absolute; inset: 0; overflow: hidden; }
+    .layer img, .layer iframe {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      border: 0;
     }
 
-    .photo {
-      clip-path: inset(0 calc(100% - var(--cut, 50%)) 0 0);
-    }
+    .photo { clip-path: inset(0 calc(100% - var(--cut, 45%)) 0 0); }
 
     .bar {
       position: absolute;
       top: 0;
       bottom: 0;
-      left: var(--cut, 50%);
+      left: var(--cut, 45%);
       width: 3px;
       background: #FFFFFF;
       z-index: 3;
@@ -269,20 +198,9 @@
       pointer-events: none;
     }
 
-    .tag.l {
-      left: 12px;
-    }
-
-    .tag.r {
-      right: 12px;
-    }
-
-    .tag small {
-      display: block;
-      font-weight: 500;
-      font-size: 0.66rem;
-      color: #5B6678;
-    }
+    .tag.l { left: 12px; }
+    .tag.r { right: 12px; }
+    .tag small { display: block; font-weight: 500; font-size: 0.66rem; color: #5B6678; }
 
     .play {
       position: absolute;
@@ -312,70 +230,12 @@
       padding: 0 14px;
     }
 
-    .dlink {
-      position: absolute;
-      right: 12px;
-      top: 12px;
-      z-index: 5;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #1E293B;
-      font: 700 0.72rem var(--font-b);
-      text-decoration: none;
-    }
+    .cmp > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000000; }
 
-    .cmp iframe,
-    .cmp > video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      background: #000000;
-      object-fit: cover;
-    }
+    .grid3 { display: grid; gap: 16px; margin-top: 28px; }
+    @media (min-width: 760px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
 
-    .fail {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .fail .btn {
-      min-height: 42px;
-      font-size: 0.82rem;
-      padding: 0 16px;
-    }
-
-    .grid3 {
-      display: grid;
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    @media (min-width: 760px) {
-      .grid3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 24px;
-    }
-
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
     .icon {
       width: 44px;
       height: 44px;
@@ -386,115 +246,29 @@
       place-items: center;
       margin-bottom: 14px;
     }
+    .icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-    .icon svg {
-      width: 24px;
-      height: 24px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .work .card { padding: 14px; }
+    .work h3 { margin: 12px 6px 2px; }
+    .work p { margin: 0 6px 6px; font-size: 0.92rem; }
 
-    .work .card {
-      padding: 14px;
-    }
+    .steps { display: grid; gap: 0; margin-top: 26px; counter-reset: step-counter; }
+    .step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); }
+    .step::before { counter-increment: step-counter; content: counter(step-counter); font: 700 1.6rem var(--font-d); color: var(--accent); }
 
-    .work h3 {
-      margin: 12px 6px 2px;
-    }
+    .prices .card { display: flex; flex-direction: column; gap: 12px; }
+    .prices .card.hot { border: 2px solid var(--accent); }
+    .badge { align-self: flex-start; background: var(--accent); color: #FFFFFF; font: 700 0.78rem var(--font-b); padding: 4px 12px; border-radius: 999px; }
+    .price { font: 700 2.1rem var(--font-d); color: var(--ink); }
+    .card ul { padding-left: 1.1rem; color: var(--muted); flex: 1; }
+    .card li { margin: 6px 0; }
 
-    .work p {
-      margin: 0 6px 6px;
-      font-size: 0.92rem;
-    }
+    .free { background: #1E293B; color: #FFFFFF; border-radius: 28px; padding: 44px 24px; text-align: center; }
+    .free h2 { max-width: 24ch; margin: 0 auto 22px; color: #FFFFFF; }
+    .free .btn { width: 100%; max-width: 360px; }
 
-    .steps {
-      display: grid;
-      gap: 0;
-      margin-top: 26px;
-      counter-reset: step-counter;
-    }
-
-    .step {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 16px;
-      padding: 20px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .step::before {
-      counter-increment: step-counter;
-      content: counter(step-counter);
-      font: 700 1.6rem var(--font-d);
-      color: var(--accent);
-    }
-
-    .prices .card {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .prices .card.hot {
-      border: 2px solid var(--accent);
-    }
-
-    .badge {
-      align-self: flex-start;
-      background: var(--accent);
-      color: #FFFFFF;
-      font: 700 0.78rem var(--font-b);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .price {
-      font: 700 2.1rem var(--font-d);
-      color: var(--ink);
-    }
-
-    .card ul {
-      padding-left: 1.1rem;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .card li {
-      margin: 6px 0;
-    }
-
-    .free {
-      background: #1E293B;
-      color: #FFFFFF;
-      border-radius: 28px;
-      padding: 44px 24px;
-      text-align: center;
-    }
-
-    .free h2 {
-      max-width: 24ch;
-      margin: 0 auto 22px;
-      color: #FFFFFF;
-    }
-
-    .free .btn {
-      width: 100%;
-      max-width: 360px;
-    }
-
-    footer {
-      padding: 36px 0 110px;
-      text-align: center;
-      font-size: 0.92rem;
-    }
-
-    footer a {
-      color: var(--ink);
-      margin: 0 12px;
-    }
+    footer { padding: 36px 0 110px; text-align: center; font-size: 0.92rem; }
+    footer a { color: var(--ink); margin: 0 12px; }
 
     .wa {
       position: fixed;
@@ -509,37 +283,15 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
       z-index: 20;
     }
-
-    .wa svg {
-      width: 28px;
-      height: 28px;
-      fill: #FFFFFF;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-    }
+    .wa svg { width: 28px; height: 28px; fill: #FFFFFF; }
   </style>
 </head>
 <body>
 
 <!-- ============ CONFIGURAÇÃO: edite só aqui ============ -->
 <script>
-const DRIVE = {
-  imovel1_antes:  "1SeANYfRAQHjlPTxLjNeAR9vBy_az_RM4",
-  imovel1_depois: "1lButSwXycoO16OiQ_5nIFHzJzRbkWGNi",
-  imovel2_antes:  "1n3wKGKQ6_HNDDH5qOVjJGQi_JX8bCiwH",
-  imovel2_depois: "1WqA0Av02KDfUddH1y5B1o3ZHnZbpyRUR"
-};
-
-const thumb = id => `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
-const prev  = id => `https://drive.google.com/file/d/${id}/preview`;
-const view  = id => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
-
 const CONFIG = {
-  whatsapp: "5511999999999", // Coloque aqui o seu número com 55 + DDD
+  whatsapp: "5511999999999", // Coloque aqui seu número com 55 + DDD
   instagram: "https://instagram.com/seuperfil",
   msgPrevia: "Olá! Quero uma prévia grátis do meu imóvel. Meu anúncio: ",
   msgEssencial: "Olá! Quero o Pacote Essencial.",
@@ -552,18 +304,14 @@ const CONFIG = {
     {
       nome: "Suíte Moderna — Quarto",
       desc: "Antes: foto original. Depois: vídeo gerado.",
-      antes: DRIVE.imovel1_antes,
-      depois: DRIVE.imovel1_depois,
-      fotoLocal: "./foto-antes01.jpg.jpeg",
-      videoLocal: "./video-depois.mp4.mp4"
+      fotoAntes: "./foto-antes01.jpg.jpeg",
+      youtubeId: "mb7jfXv49M4"
     },
     {
       nome: "Suíte Moderna — Banheiro",
       desc: "Antes: foto original. Depois: vídeo gerado.",
-      antes: DRIVE.imovel2_antes,
-      depois: DRIVE.imovel2_depois,
-      fotoLocal: "./foto-antes02.jpg.jpeg",
-      videoLocal: "./video-depois.mp4.mp4" // Quando subir o vídeo 2 no GitHub, troque o nome aqui
+      fotoAntes: "./foto-antes02.jpg.jpeg",
+      youtubeId: "mb7jfXv49M4" // Quando subir o 2º vídeo no YouTube, troque só esse ID
     }
   ]
 };
@@ -705,28 +453,27 @@ document.querySelectorAll("[data-ig]").forEach(a => {
   a.rel = "noopener";
 });
 
-function buildPhotoHtml(item) {
-  const src = item.fotoLocal || thumb(item.antes);
-  return `<img class="img-antes" src="${src}" alt="Antes: foto original" referrerpolicy="no-referrer">`;
-}
+const ytEmbedLoop = id =>
+  `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&rel=0&playsinline=1`;
 
-function buildAfterHtml(item) {
-  if (item.videoLocal) {
-    return `<video class="vid-depois" src="${item.videoLocal}" poster="${item.fotoLocal || thumb(item.depois)}" autoplay muted loop playsinline preload="auto"></video>`;
-  }
-  return `<img class="img-depois" src="${thumb(item.depois)}" alt="Depois: vídeo gerado" referrerpolicy="no-referrer">`;
-}
+const ytEmbedFull = id =>
+  `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
 
 function comparator(el, item, wide) {
   if (wide) el.classList.add("wide");
+
   el.innerHTML = `
-    <div class="layer video">${buildAfterHtml(item)}</div>
-    <div class="layer photo">${buildPhotoHtml(item)}</div>
+    <div class="layer video">
+      <iframe src="${ytEmbedLoop(item.youtubeId)}" allow="autoplay; encrypted-media" style="pointer-events:none; transform: scale(1.18);"></iframe>
+    </div>
+    <div class="layer photo">
+      <img src="${item.fotoAntes}" alt="Antes: foto original">
+    </div>
     <span class="tag l"><b>Antes</b><small>Foto original</small></span>
     <span class="tag r"><b>Depois</b><small>Vídeo rodando</small></span>
     <div class="bar"></div>
-    <input type="range" min="0" max="100" value="45" aria-label="Comparar antes (foto original) e depois (vídeo gerado)">
-    <button class="play" type="button">⛶ Tela cheia</button>
+    <input type="range" min="0" max="100" value="45" aria-label="Comparar antes e depois">
+    <button class="play" type="button">▶ Assistir completo</button>
   `;
 
   el.style.setProperty("--cut", "45%");
@@ -735,62 +482,13 @@ function comparator(el, item, wide) {
     el.style.setProperty("--cut", `${e.target.value}%`);
   });
 
-  const imgAntes = el.querySelector(".img-antes");
-  if (imgAntes) {
-    imgAntes.addEventListener("error", () => {
-      if (item.fotoLocal && imgAntes.src.indexOf(item.fotoLocal.replace("./", "")) !== -1) {
-        imgAntes.src = thumb(item.antes);
-      } else {
-        falha(el, item);
-      }
-    });
-  }
-
-  const v = el.querySelector("video.vid-depois");
-  if (v) {
-    v.muted = true;
-    const garantirPlay = () => {
-      const p = v.play();
-      if (p && p.catch) p.catch(() => {});
-    };
-    garantirPlay();
-    v.addEventListener("loadeddata", garantirPlay);
-    v.addEventListener("error", () => {
-      el.querySelector(".layer.video").innerHTML = `<img class="img-depois" src="${thumb(item.depois)}" alt="Depois: vídeo gerado" referrerpolicy="no-referrer">`;
-    });
-    range.addEventListener("input", garantirPlay);
-  }
-
-  el.querySelector(".play").addEventListener("click", () => tocar(el, item, wide));
-}
-
-function falha(el, item) {
-  el.innerHTML = `
-    <div class="fail">
-      <p>Não foi possível exibir aqui. Abra direto no Google Drive:</p>
-      <a class="btn ghost" href="${view(item.antes)}" target="_blank" rel="noopener">Abrir Antes no Google Drive</a>
-      <a class="btn ghost" href="${view(item.depois)}" target="_blank" rel="noopener">Abrir Depois no Google Drive</a>
-    </div>
-  `;
-}
-
-function tocar(el, item, wide) {
-  if (item.videoLocal) {
+  el.querySelector(".play").addEventListener("click", () => {
     el.innerHTML = `
-      <video src="${item.videoLocal}" poster="${item.fotoLocal || thumb(item.depois)}" controls autoplay loop playsinline></video>
+      <iframe src="${ytEmbedFull(item.youtubeId)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
       <button class="play back" type="button">← Voltar</button>
     `;
-    el.querySelector("video").addEventListener("error", () => tocar(el, { ...item, videoLocal: "" }, wide));
     el.querySelector(".back").addEventListener("click", () => comparator(el, item, wide));
-    return;
-  }
-
-  el.innerHTML = `
-    <iframe src="${prev(item.depois)}" allow="autoplay; fullscreen" allowfullscreen title="Depois: vídeo gerado"></iframe>
-    <button class="play back" type="button">← Voltar</button>
-    <a class="dlink" href="${view(item.depois)}" target="_blank" rel="noopener">Abrir no Google Drive</a>
-  `;
-  el.querySelector(".back").addEventListener("click", () => comparator(el, item, wide));
+  });
 }
 
 comparator(document.getElementById("heroCmp"), CONFIG.pares[0], false);
