@@ -213,8 +213,6 @@
       display: block;
     }
 
-    /* --cut representa a porcentagem visível da camada "Depois" (direita)
-       e a camada "Antes" (esquerda) fica recortada em (100 - --cut)% da direita */
     .photo {
       clip-path: inset(0 calc(100% - var(--cut, 50%)) 0 0);
     }
@@ -292,15 +290,16 @@
       bottom: 14px;
       transform: translateX(-50%);
       z-index: 5;
-      min-height: 42px;
+      min-height: 40px;
       padding: 0 16px;
       border-radius: 999px;
       border: 0;
-      background: var(--accent);
+      background: rgba(255, 56, 92, 0.95);
       color: #FFFFFF;
-      font: 700 0.84rem var(--font-b);
+      font: 700 0.82rem var(--font-b);
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
     }
 
     .play.back {
@@ -334,7 +333,7 @@
       height: 100%;
       border: 0;
       background: #000000;
-      object-fit: contain;
+      object-fit: cover;
     }
 
     .fail {
@@ -540,7 +539,7 @@ const prev  = id => `https://drive.google.com/file/d/${id}/preview`;
 const view  = id => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
 
 const CONFIG = {
-  whatsapp: "5511999999999", // Substitua pelo seu DDI + DDD + número (apenas dígitos)
+  whatsapp: "5511999999999", // Coloque aqui o seu número com 55 + DDD
   instagram: "https://instagram.com/seuperfil",
   msgPrevia: "Olá! Quero uma prévia grátis do meu imóvel. Meu anúncio: ",
   msgEssencial: "Olá! Quero o Pacote Essencial.",
@@ -549,23 +548,22 @@ const CONFIG = {
   msgLink: "Olá! Segue o link do meu Airbnb: ",
   precoEssencial: "R$ 97",
   precoCompleto: "R$ 197",
-  // Ajuste fotoLocal e videoLocal para o nome exato do arquivo na raiz do GitHub (ex.: "./foto-antes01.jpg")
   pares: [
     {
-      nome: "Imóvel 1",
+      nome: "Suíte Moderna — Quarto",
       desc: "Antes: foto original. Depois: vídeo gerado.",
       antes: DRIVE.imovel1_antes,
       depois: DRIVE.imovel1_depois,
-      fotoLocal: "./foto-antes01.jpg",
-      videoLocal: "./video-depois.mp4"
+      fotoLocal: "./foto-antes01.jpg.jpeg",
+      videoLocal: "./video-depois.mp4.mp4"
     },
     {
-      nome: "Imóvel 2",
+      nome: "Suíte Moderna — Banheiro",
       desc: "Antes: foto original. Depois: vídeo gerado.",
       antes: DRIVE.imovel2_antes,
       depois: DRIVE.imovel2_depois,
-      fotoLocal: "./foto-antes02.jpg",
-      videoLocal: ""
+      fotoLocal: "./foto-antes02.jpg.jpeg",
+      videoLocal: "./video-depois.mp4.mp4" // Quando subir o vídeo 2 no GitHub, troque o nome aqui
     }
   ]
 };
@@ -583,7 +581,7 @@ const CONFIG = {
       <h1>Transforme as fotos do seu Airbnb em vídeos que multiplicam suas reservas.</h1>
       <p class="sub">Sem equipe de filmagem, sem visitas ao imóvel e sem precisar sair de casa. Pegamos as suas fotos atuais e criamos tours virtuais cinematográficos prontos para Instagram, WhatsApp e anúncios.</p>
       <a class="btn" data-wa="msgPrevia">Quero uma Prévia Grátis do Meu Imóvel</a>
-      <p class="note">Arraste para comparar: Antes (foto original) e Depois (vídeo gerado). Os móveis, as cores e a arquitetura do imóvel são preservados.</p>
+      <p class="note">Arraste a linha no celular ao lado para comparar: Antes (foto parada) e Depois (vídeo rodando). Os móveis, as cores e a arquitetura são 100% preservados.</p>
     </div>
     <div class="phone">
       <div class="cmp" id="heroCmp"></div>
@@ -614,7 +612,7 @@ const CONFIG = {
 
   <section class="wrap work">
     <h2>Antes e depois</h2>
-    <p>Deslize para comparar o Antes (foto original) com o Depois (vídeo gerado). Os móveis, as cores e a arquitetura do imóvel são preservados. Toque em "Assistir ao vídeo" para ver em movimento.</p>
+    <p>O vídeo já está rodando ao lado direito da divisória. Arraste a barra branca para comparar a foto original com o vídeo gerado em tempo real.</p>
     <div class="grid3" id="portfolio"></div>
   </section>
 
@@ -709,14 +707,14 @@ document.querySelectorAll("[data-ig]").forEach(a => {
 
 function buildPhotoHtml(item) {
   const src = item.fotoLocal || thumb(item.antes);
-  return `<img class="img-antes" src="${src}" alt="Antes: foto original" loading="lazy" referrerpolicy="no-referrer">`;
+  return `<img class="img-antes" src="${src}" alt="Antes: foto original" referrerpolicy="no-referrer">`;
 }
 
 function buildAfterHtml(item) {
   if (item.videoLocal) {
-    return `<video class="vid-depois" src="${item.videoLocal}#t=0.001" poster="${item.fotoLocal || thumb(item.depois)}" preload="metadata" muted loop playsinline></video>`;
+    return `<video class="vid-depois" src="${item.videoLocal}" poster="${item.fotoLocal || thumb(item.depois)}" autoplay muted loop playsinline preload="auto"></video>`;
   }
-  return `<img class="img-depois" src="${thumb(item.depois)}" alt="Depois: vídeo gerado" loading="lazy" referrerpolicy="no-referrer">`;
+  return `<img class="img-depois" src="${thumb(item.depois)}" alt="Depois: vídeo gerado" referrerpolicy="no-referrer">`;
 }
 
 function comparator(el, item, wide) {
@@ -725,13 +723,13 @@ function comparator(el, item, wide) {
     <div class="layer video">${buildAfterHtml(item)}</div>
     <div class="layer photo">${buildPhotoHtml(item)}</div>
     <span class="tag l"><b>Antes</b><small>Foto original</small></span>
-    <span class="tag r"><b>Depois</b><small>Vídeo gerado</small></span>
+    <span class="tag r"><b>Depois</b><small>Vídeo rodando</small></span>
     <div class="bar"></div>
-    <input type="range" min="0" max="100" value="50" aria-label="Comparar antes (foto original) e depois (vídeo gerado)">
-    <button class="play" type="button">▶ Assistir ao vídeo</button>
+    <input type="range" min="0" max="100" value="45" aria-label="Comparar antes (foto original) e depois (vídeo gerado)">
+    <button class="play" type="button">⛶ Tela cheia</button>
   `;
 
-  el.style.setProperty("--cut", "50%");
+  el.style.setProperty("--cut", "45%");
   const range = el.querySelector("input[type='range']");
   range.addEventListener("input", e => {
     el.style.setProperty("--cut", `${e.target.value}%`);
@@ -745,25 +743,22 @@ function comparator(el, item, wide) {
       } else {
         falha(el, item);
       }
-    }, { once: false });
+    });
   }
 
   const v = el.querySelector("video.vid-depois");
-  const rodar = () => {
-    if (!v) return;
-    const promise = v.play();
-    if (promise && promise.catch) promise.catch(() => {});
-  };
-
   if (v) {
+    v.muted = true;
+    const garantirPlay = () => {
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    garantirPlay();
+    v.addEventListener("loadeddata", garantirPlay);
     v.addEventListener("error", () => {
-      el.querySelector(".layer.video").innerHTML = `<img class="img-depois" src="${thumb(item.depois)}" alt="Depois: vídeo gerado" loading="lazy" referrerpolicy="no-referrer">`;
+      el.querySelector(".layer.video").innerHTML = `<img class="img-depois" src="${thumb(item.depois)}" alt="Depois: vídeo gerado" referrerpolicy="no-referrer">`;
     });
-    el.addEventListener("pointerenter", rodar);
-    el.addEventListener("pointerleave", e => {
-      if (e.pointerType === "mouse") v.pause();
-    });
-    range.addEventListener("input", rodar);
+    range.addEventListener("input", garantirPlay);
   }
 
   el.querySelector(".play").addEventListener("click", () => tocar(el, item, wide));
@@ -782,7 +777,7 @@ function falha(el, item) {
 function tocar(el, item, wide) {
   if (item.videoLocal) {
     el.innerHTML = `
-      <video src="${item.videoLocal}" poster="${item.fotoLocal || thumb(item.depois)}" controls autoplay playsinline></video>
+      <video src="${item.videoLocal}" poster="${item.fotoLocal || thumb(item.depois)}" controls autoplay loop playsinline></video>
       <button class="play back" type="button">← Voltar</button>
     `;
     el.querySelector("video").addEventListener("error", () => tocar(el, { ...item, videoLocal: "" }, wide));
