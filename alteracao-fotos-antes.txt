@@ -1,0 +1,105 @@
+=== PASSO 1 (CONFIG): dentro de const CONFIG, troque o bloco 'pares: [ ... ]' inteiro por este ===
+
+  pares: [
+    {
+      id: "quarto",
+      fotosAntes: [
+        "./foto-antes01.jpg",
+        "./foto-antes02.jpg",
+        "./foto-antes03.jpg"
+      ],
+      youtubeId: "mb7jfXv49M4"
+    },
+    {
+      id: "banheiro",
+      fotosAntes: [
+        "./foto-bath01.jpg"
+      ],
+      youtubeId: "mb7jfXv49M4"
+    }
+  ]
+
+=== PASSO 2 (CSS): cole logo ANTES da linha </style> (se já existir a regra .nofoto, não repita) ===
+
+.layer.photo-right .nofoto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;background:linear-gradient(135deg,#1E293B,#334155);color:#fff;font:600 .85rem var(--font-b);opacity:0;transition:opacity .7s ease-in-out}
+.layer.photo-right .nofoto.active{opacity:1}
+.layer.photo-right .nofoto small{font-weight:400;opacity:.8;word-break:break-all}
+
+=== PASSO 3 (JS): apague a função buildComparatorWidget inteira (e a acharFoto, se existir) e cole isto no lugar ===
+
+// Endereço das fotos direto no GitHub (usado se o caminho relativo falhar)
+const RAW_GITHUB = "https://raw.githubusercontent.com/guironasrn2k14-pixel/AIRBNB/main/";
+
+// Chamada pelo onerror de cada <img>: 1) tenta o GitHub, 2) se falhar de novo, mostra o nome do arquivo
+function fotoFalhou(img) {
+  const arquivo = img.dataset.file;
+  if (!img.dataset.tentou) {
+    img.dataset.tentou = "1";
+    img.src = RAW_GITHUB + arquivo;
+    return;
+  }
+  const aviso = document.createElement("div");
+  aviso.className = "nofoto" + (img.classList.contains("active") ? " active" : "");
+  aviso.innerHTML = "<b>Foto não encontrada</b><small>" + arquivo + "</small>";
+  img.replaceWith(aviso);
+}
+
+function buildComparatorWidget(container, item) {
+  const t = I18N[currentLang];
+  const imgsHtml = item.fotosAntes
+    .map((src, i) => `<img src="${src}" data-file="${src.replace("./", "")}" class="${i === 0 ? "active" : ""}" alt="Foto original ${i + 1}" onerror="fotoFalhou(this)">`)
+    .join("");
+
+  container.innerHTML = `
+    <div class="cmp">
+      <div class="layer video-left">
+        <iframe src="${ytEmbedLoop(item.youtubeId)}" allow="autoplay; encrypted-media"></iframe>
+      </div>
+      <div class="layer photo-right">${imgsHtml}</div>
+      <span class="tag l"><b>${t.tagAfterTitle}</b><small>${t.tagAfterSub}</small></span>
+      <span class="tag r"><b>${t.tagBeforeTitle}</b><small>${t.tagBeforeSub}</small></span>
+      <div class="bar"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparar Depois e Antes">
+      <button class="play" type="button">${t.watchFull}</button>
+    </div>
+    <div class="quick-modes">
+      <button type="button" class="mode-btn accent btn-video">${t.btnSeeVideo}</button>
+      <button type="button" class="mode-btn btn-photo">${t.btnSeePhoto}</button>
+    </div>`;
+
+  const cmp = container.querySelector(".cmp");
+  const photoLayer = cmp.querySelector(".photo-right");
+  const bar = cmp.querySelector(".bar");
+  const range = cmp.querySelector("input[type='range']");
+
+  function setCut(val, smooth = false) {
+    photoLayer.classList.toggle("smooth", smooth);
+    bar.classList.toggle("smooth", smooth);
+    cmp.style.setProperty("--cut", `${val}%`);
+    range.value = val;
+  }
+  setCut(50);
+  range.addEventListener("input", e => setCut(e.target.value));
+  container.querySelector(".btn-video").addEventListener("click", () => setCut(92, true));
+  container.querySelector(".btn-photo").addEventListener("click", () => setCut(8, true));
+
+  // Slideshow: troca de foto a cada 2,5 segundos (fade de opacidade)
+  if (container._slideTimer) clearInterval(container._slideTimer);
+  let cur = 0;
+  container._slideTimer = setInterval(() => {
+    if (!cmp.isConnected) { clearInterval(container._slideTimer); return; }
+    const slides = photoLayer.querySelectorAll("img, .nofoto");
+    if (slides.length < 2) return;
+    slides.forEach(s => s.classList.remove("active"));
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add("active");
+  }, 2500);
+
+  cmp.querySelector(".play").addEventListener("click", () => {
+    clearInterval(container._slideTimer);
+    cmp.innerHTML = `
+      <iframe src="${ytEmbedFull(item.youtubeId)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+      <button class="play back" type="button">${I18N[currentLang].backBtn}</button>`;
+    cmp.querySelector(".back").addEventListener("click", () => buildComparatorWidget(container, item));
+  });
+}
