@@ -9,28 +9,41 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF9F6;
+      /* Paleta Clara — Areia Quente & Ardósia Profunda */
+      --bg: #FAF8F5;
       --surface: #FFFFFF;
-      --ink: #1E293B;
-      --muted: #5B6678;
-      --line: #E2DFD7;
+      --surface-alt: #F3EFE8;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #E6E1D8;
       --accent: #FF385C;
-      --pill-bg: #ECEAE4;
+      --accent-hover: #E0294B;
+      --gold: #C89B5E;
+      --pill-bg: #EFECE6;
       --pill-active: #FFFFFF;
-      --pill-active-ink: #1E293B;
+      --pill-active-ink: #0F172A;
+      --cta-banner-bg: #0F172A;
+      --shadow-card: 0 20px 44px -22px rgba(15, 23, 42, 0.14);
       --font-d: 'Fraunces', Georgia, serif;
       --font-b: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     :root[data-theme="dark"] {
-      --bg: #121419;
-      --surface: #1A1D24;
-      --ink: #F3F1EC;
-      --muted: #A3ABBA;
-      --line: #282C35;
-      --pill-bg: #1E2129;
-      --pill-active: #FFFFFF;
-      --pill-active-ink: #121419;
+      /* Paleta Escura — Azul-Noite Cinematográfico & Marfim */
+      --bg: #0B1120;
+      --surface: #131C31;
+      --surface-alt: #19243E;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --line: #22304A;
+      --accent: #FF385C;
+      --accent-hover: #FF5271;
+      --gold: #E2B474;
+      --pill-bg: #19243E;
+      --pill-active: #F8FAFC;
+      --pill-active-ink: #0B1120;
+      --cta-banner-bg: #131C31;
+      --shadow-card: 0 24px 52px -24px rgba(2, 6, 23, 0.72);
     }
 
     * { box-sizing: border-box; margin: 0; }
@@ -77,6 +90,7 @@
       font: 600 0.78rem var(--font-b);
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      transition: color 0.2s ease;
     }
 
     nav.nav-links a:hover { color: var(--ink); }
@@ -105,12 +119,13 @@
       padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .lang-pill button.active {
       background: var(--pill-active);
       color: var(--pill-active-ink);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
     }
 
     .theme-icon-btn {
@@ -123,7 +138,10 @@
       display: grid;
       place-items: center;
       cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
     }
+
+    .theme-icon-btn:hover { border-color: var(--gold); }
 
     .theme-icon-btn svg {
       width: 17px;
@@ -149,7 +167,10 @@
       text-transform: uppercase;
       text-decoration: none;
       white-space: nowrap;
+      transition: background 0.2s ease;
     }
+
+    .nav-cta:hover { background: var(--accent-hover); }
 
     @media (max-width: 680px) {
       nav.nav-links { display: none; }
@@ -171,9 +192,22 @@
       text-decoration: none;
       border: 0;
       cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--ink);
+      background: var(--surface-alt);
+    }
 
     .hero {
       display: grid;
@@ -189,17 +223,20 @@
       .hero { grid-template-columns: 0.95fr 1.05fr; }
     }
 
-    /* Vitrine Leve com Nitidez Máxima (Sem zoom forçado) */
+    /* Vitrine de Mídia */
     .media-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 22px;
       padding: 12px;
-      box-shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.4);
+      box-shadow: var(--shadow-card);
       width: 100%;
       display: flex;
       flex-direction: column;
+      transition: border-color 0.25s ease, transform 0.2s ease;
     }
+
+    .media-card:hover { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
 
     .stage {
       position: relative;
@@ -207,7 +244,7 @@
       aspect-ratio: 16 / 9;
       border-radius: 14px;
       overflow: hidden;
-      background: #0B0D11;
+      background: #070B14;
     }
 
     .video-crop {
@@ -215,14 +252,14 @@
       inset: 0;
       z-index: 1;
       overflow: hidden;
-      background: #0B0D11;
+      background: #070B14;
     }
 
     .video-crop video {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      background: #0B0D11;
+      object-fit: cover;
+      background: #070B14;
       display: block;
       transform: translateZ(0);
     }
@@ -245,8 +282,9 @@
       z-index: 6;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(18, 20, 25, 0.82);
+      background: rgba(11, 17, 32, 0.78);
       backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
       font: 600 0.72rem var(--font-b);
       display: inline-flex;
@@ -262,59 +300,6 @@
       display: inline-block;
     }
 
-    .photo-gallery {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      background: #0B0D11;
-      display: none;
-    }
-
-    .photo-gallery.open { display: block; }
-
-    .photo-gallery img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #0B0D11;
-      display: block;
-    }
-
-    .gal-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 0;
-      background: rgba(255, 255, 255, 0.92);
-      color: #1E293B;
-      font: 700 1.2rem var(--font-b);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-      z-index: 7;
-    }
-
-    .gal-arrow.prev { left: 8px; }
-    .gal-arrow.next { right: 8px; }
-
-    .gal-counter {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      z-index: 7;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(18, 20, 25, 0.82);
-      color: #FFFFFF;
-      font: 600 0.7rem var(--font-b);
-    }
-
     .media-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -323,15 +308,22 @@
     }
 
     .tab-btn {
-      min-height: 40px;
-      padding: 6px 8px;
+      min-height: 42px;
+      padding: 6px 10px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--surface-alt);
       color: var(--ink);
-      font: 700 0.76rem var(--font-b);
+      font: 700 0.78rem var(--font-b);
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
     }
+
+    .tab-btn:hover { border-color: var(--gold); }
 
     .tab-btn.active {
       background: var(--accent);
@@ -339,42 +331,23 @@
       border-color: var(--accent);
     }
 
-    .thumbs-strip {
-      display: none;
-      gap: 6px;
-      margin-top: 10px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .thumbs-strip.open { display: flex; }
-
-    .thumbs-strip img {
-      width: 58px;
-      height: 40px;
-      object-fit: cover;
-      border-radius: 7px;
-      cursor: pointer;
-      opacity: 0.55;
-      border: 2px solid transparent;
-      flex-shrink: 0;
-    }
-
-    .thumbs-strip img.active {
-      opacity: 1;
-      border-color: var(--accent);
-    }
-
     .grid3 { display: grid; gap: 18px; margin-top: 24px; }
     @media (min-width: 860px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
 
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
     .icon {
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
-      color: var(--accent);
+      background: color-mix(in srgb, var(--gold) 16%, transparent);
+      color: var(--gold);
       display: grid;
       place-items: center;
       margin-bottom: 14px;
@@ -390,7 +363,7 @@
       aspect-ratio: 16 / 9;
       border-radius: 14px;
       border: 1.5px dashed var(--line);
-      background: var(--bg);
+      background: var(--surface-alt);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -403,8 +376,8 @@
     .soon-badge {
       padding: 4px 12px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--accent) 14%, transparent);
-      color: var(--accent);
+      background: color-mix(in srgb, var(--gold) 18%, transparent);
+      color: var(--gold);
       font: 700 0.72rem var(--font-b);
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -412,593 +385,8 @@
 
     .steps { display: grid; gap: 0; margin-top: 22px; counter-reset: step-counter; }
     .step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
-    .step::before { counter-increment: step-counter; content: counter(step-counter); font: 700 1.5rem var(--font-d); color: var(--accent); }
+    .step::before { counter-increment: step-counter; content: counter(step-counter); font: 700 1.5rem var(--font-d); color: var(--gold); }
 
     .prices .card { display: flex; flex-direction: column; gap: 12px; }
     .prices .card.hot { border: 2px solid var(--accent); }
-    .badge { align-self: flex-start; background: var(--accent); color: #FFFFFF; font: 700 0.76rem var(--font-b); padding: 4px 12px; border-radius: 999px; }
-    .price { font: 700 2rem var(--font-d); color: var(--ink); }
-    .card ul { padding-left: 1.1rem; color: var(--muted); flex: 1; }
-    .card li { margin: 6px 0; }
-
-    .free { background: #1E293B; color: #FFFFFF; border-radius: 24px; padding: 38px 22px; text-align: center; }
-    .free h2 { max-width: 24ch; margin: 0 auto 20px; color: #FFFFFF; }
-    .free .btn { width: 100%; max-width: 360px; }
-
-    footer { padding: 32px 0 100px; text-align: center; font-size: 0.9rem; }
-    footer a { color: var(--ink); margin: 0 12px; }
-
-    .wa {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: #25D366;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-      z-index: 20;
-    }
-    .wa svg { width: 26px; height: 26px; fill: #FFFFFF; }
-  </style>
-</head>
-<body>
-
-<script>
-const CONFIG = {
-  whatsapp: "5511999999999", // Coloque aqui o seu número com 55 + DDD
-  instagram: "https://instagram.com/seuperfil",
-  projetos: [
-    // QUADRO 1: Mantido exatamente como já está (Quarto / Suíte Moderna)
-    {
-      id: "airbnb-1",
-      ativo: true,
-      videoLocal: "./video-depois.mp4",
-      youtubeId: "mb7jfXv49M4",
-      fotos: [
-        "./foto-antes01.jpg",
-        "./foto-antes02.jpg",
-        "./foto-antes03.jpg",
-        "./foto-bath01.jpg"
-      ]
-    },
-    // QUADRO 2: Novo Apartamento Frente Mar (Sala, Quarto, Cozinha, Serviço e Varanda)
-    {
-      id: "airbnb-2",
-      ativo: true,
-      videoLocal: "./video-praia.mp4",
-      youtubeId: "mb7jfXv49M4",
-      fotos: [
-        "./quarto_01.avif",
-        "./salaestar_01.avif",
-        "./salaestar_02.avif",
-        "./salaestar_06.avif",
-        "./salaestar_07.avif",
-        "./salaestar_08.avif",
-        "./salaestar_09.avif",
-        "./salaestar_10.avif",
-        "./servico_01.avif",
-        "./servico_02.avif",
-        "./varanda_01.avif",
-        "./varanda_02.avif",
-        "./vista_01.avif"
-      ]
-    },
-    // QUADRO 3: Espaço pronto para o 3º Airbnb (mude ativo para true quando subir os arquivos)
-    {
-      id: "airbnb-3",
-      ativo: false,
-      videoLocal: "./video-airbnb3.mp4",
-      youtubeId: "",
-      fotos: []
-    }
-  ]
-};
-
-const I18N = {
-  pt: {
-    navHome: "INÍCIO",
-    navWork: "TRABALHOS",
-    navHow: "COMO FUNCIONA",
-    navPrices: "PREÇOS",
-    navQuote: "ORÇAR PROJETO",
-    heroTitle: "Transforme as fotos do seu Airbnb em vídeos que multiplicam suas reservas.",
-    heroSub: "Sem equipe de filmagem e sem visitas ao imóvel. Pegamos as fotos que você já tem no anúncio e criamos tours em vídeo prontos para Airbnb, Instagram e WhatsApp.",
-    heroBtn: "Quero uma Prévia Grátis do Meu Imóvel",
-    heroNote: "O vídeo roda automaticamente acima. Clique em \"Fotos\" para navegar pelas fotos originais usadas para criar este resultado.",
-    liveBadge: "Vídeo (Depois)",
-    photoBadge: "Fotos (Antes)",
-    btnVideo: "🎬 Vídeo",
-    btnPhotos: "📷 Fotos",
-    whyTitle: "Por que vídeo vende mais",
-    whySub: "Foto parada some no feed. Imóvel em movimento faz o hóspede parar e imaginar a estadia.",
-    b1Title: "Mais atenção no feed",
-    b1Desc: "Imóveis em movimento retêm 3x mais atenção do que fotos estáticas.",
-    b2Title: "Custo zero de deslocamento",
-    b2Desc: "Não precisamos ir até a sua casa ou pousada. Usamos as fotos que você já tem no anúncio.",
-    b3Title: "Entrega rápida (48h)",
-    b3Desc: "Receba seus vídeos editados, com trilha sonora e prontos para postar no Reels, TikTok e WhatsApp.",
-    workTitle: "Portfólio: 3 Imóveis Reais",
-    workSub: "Por padrão o vídeo roda automaticamente. Clique em \"Fotos\" em cada quadro para inspecionar todas as fotos originais do imóvel.",
-    p1Name: "Airbnb 01 — Suíte Moderna",
-    p1Desc: "Móveis, iluminação e arquitetura 100% preservados a partir das fotos originais.",
-    p2Name: "Airbnb 02 — Apartamento Frente Mar",
-    p2Desc: "Tour completo pela sala, quarto, cozinha e varanda com vista para a praia.",
-    p3Badge: "Em breve",
-    p3SoonText: "Novo imóvel em produção",
-    p3Name: "Airbnb 03 — Próximo Projeto",
-    p3Desc: "Espaço reservado para o terceiro imóvel do portfólio.",
-    howTitle: "Como funciona",
-    s1Title: "Envie seu anúncio",
-    s1Desc: "Mande o link do seu anúncio no Airbnb (ou as melhores fotos).",
-    s2Title: "Aprove a amostra grátis",
-    s2Desc: "Produzimos uma amostra gratuita de 15 segundos para você aprovar a qualidade.",
-    s3Title: "Escolha o pacote e receba",
-    s3Desc: "Você escolhe o pacote ideal e recebe os vídeos finais em alta resolução (4K/1080p) em até 48 horas.",
-    pricesTitle: "Pacotes e preços",
-    pkg1Title: "Pacote Essencial",
-    pkg1Sub: "Ideal para destacar o anúncio.",
-    pkg1Price: "R$ 97",
-    pkg1L1: "1 vídeo tour de 15 a 20 segundos (3 ambientes animados)",
-    pkg1L2: "Formato vertical e horizontal para Reels e WhatsApp",
-    pkg1L3: "Trilha sonora profissional",
-    pkg1Btn: "Solicitar Pacote Essencial",
-    pkgBadge: "Mais vendido",
-    pkg2Title: "Pacote Completo",
-    pkg2Sub: "Tour completo mais cortes para anunciar.",
-    pkg2Price: "R$ 197",
-    pkg2L1: "1 vídeo tour completo de 45 segundos (até 7 ambientes)",
-    pkg2L2: "2 cortes curtos de 15s para anúncios e Stories",
-    pkg2L3: "Legendas discretas nos ambientes",
-    pkg2L4: "Entrega prioritária",
-    pkg2Btn: "Solicitar Pacote Completo",
-    pkg3Title: "Anfitrião Pro",
-    pkg3Sub: "Para quem tem mais de 2 imóveis.",
-    pkg3Price: "Sob consulta",
-    pkg3L1: "Pacote personalizado para vários anúncios",
-    pkg3L2: "Desconto progressivo por imóvel",
-    pkg3Btn: "Falar no WhatsApp",
-    freeTitle: "Ainda na dúvida? Eu faço 1 vídeo de 15 segundos do seu imóvel de graça antes de você fechar qualquer pacote.",
-    freeBtn: "Enviar Link do Meu Airbnb Agora",
-    waMsg: "Olá! Quero uma prévia grátis do meu imóvel. Meu anúncio: "
-  },
-  en: {
-    navHome: "HOME",
-    navWork: "WORK",
-    navHow: "HOW IT WORKS",
-    navPrices: "PRICING",
-    navQuote: "GET A QUOTE",
-    heroTitle: "Turn your Airbnb photos into videos that multiply your bookings.",
-    heroSub: "No film crew and no property visits. We take your existing listing photos and create cinematic video tours ready for Airbnb, Instagram, and WhatsApp.",
-    heroBtn: "Get a Free Preview of My Property",
-    heroNote: "The video plays automatically above. Click \"Photos\" to browse the original photos used to create this result.",
-    liveBadge: "Video (After)",
-    photoBadge: "Photos (Before)",
-    btnVideo: "🎬 Video",
-    btnPhotos: "📷 Photos",
-    whyTitle: "Why video sells more",
-    whySub: "Static photos get scrolled past. Motion makes guests stop and picture their stay.",
-    b1Title: "3x more feed attention",
-    b1Desc: "Properties in motion hold viewer attention 3x longer than static photos.",
-    b2Title: "Zero travel cost",
-    b2Desc: "No need to visit your house or hotel. We work directly from your current listing photos.",
-    b3Title: "Fast 48h delivery",
-    b3Desc: "Receive edited videos with soundtrack ready to post on Reels, TikTok, and WhatsApp.",
-    workTitle: "Portfolio: 3 Real Properties",
-    workSub: "The video plays automatically by default. Click \"Photos\" on each card to inspect all original photos.",
-    p1Name: "Airbnb 01 — Modern Suite",
-    p1Desc: "Furniture, lighting, and architecture 100% preserved from original photos.",
-    p2Name: "Airbnb 02 — Beachfront Apartment",
-    p2Desc: "Full walkthrough across living room, bedroom, kitchen, and ocean-view balcony.",
-    p3Badge: "Coming soon",
-    p3SoonText: "New property in production",
-    p3Name: "Airbnb 03 — Next Project",
-    p3Desc: "Slot reserved for the third property in the portfolio.",
-    howTitle: "How it works",
-    s1Title: "Send your listing",
-    s1Desc: "Share your Airbnb listing link (or your best photos).",
-    s2Title: "Approve your free sample",
-    s2Desc: "We produce a free 15-second sample so you can verify the quality.",
-    s3Title: "Pick a package & receive",
-    s3Desc: "Choose your package and get final HD/4K videos within 48 hours.",
-    pricesTitle: "Packages & pricing",
-    pkg1Title: "Essential Package",
-    pkg1Sub: "Ideal to boost your listing.",
-    pkg1Price: "$29",
-    pkg1L1: "1 tour video (15–20s, 3 animated spaces)",
-    pkg1L2: "Vertical & horizontal formats for Reels & WhatsApp",
-    pkg1L3: "Professional background music",
-    pkg1Btn: "Request Essential Package",
-    pkgBadge: "Best seller",
-    pkg2Title: "Complete Package",
-    pkg2Sub: "Full tour plus short ad cuts.",
-    pkg2Price: "$59",
-    pkg2L1: "1 full tour video (45s, up to 7 animated spaces)",
-    pkg2L2: "2 short 15s cuts for ads & Stories",
-    pkg2L3: "Clean room labels",
-    pkg2L4: "Priority delivery",
-    pkg2Btn: "Request Complete Package",
-    pkg3Title: "Superhost Pro",
-    pkg3Sub: "For hosts with 2+ properties.",
-    pkg3Price: "Custom quote",
-    pkg3L1: "Custom bundle for multiple listings",
-    pkg3L2: "Progressive multi-property discount",
-    pkg3Btn: "Chat on WhatsApp",
-    freeTitle: "Still unsure? I will create a 15-second video of your property for free before you commit to any package.",
-    freeBtn: "Send My Airbnb Link Now",
-    waMsg: "Hi! I want a free video preview of my property. My listing: "
-  },
-  es: {
-    navHome: "INICIO",
-    navWork: "TRABAJOS",
-    navHow: "CÓMO FUNCIONA",
-    navPrices: "PRECIOS",
-    navQuote: "COTIZAR PROYECTO",
-    heroTitle: "Transforma las fotos de tu Airbnb en videos que multiplican tus reservas.",
-    heroSub: "Sin equipo de grabación y sin visitas a la propiedad. Tomamos las fotos actuales de tu anuncio y creamos tours en video listos para Airbnb, Instagram y WhatsApp.",
-    heroBtn: "Quiero una Muestra Gratis de Mi Propiedad",
-    heroNote: "El video se reproduce automáticamente arriba. Haz clic en \"Fotos\" para ver las fotos originales usadas para crear este resultado.",
-    liveBadge: "Video (Después)",
-    photoBadge: "Fotos (Antes)",
-    btnVideo: "🎬 Video",
-    btnPhotos: "📷 Fotos",
-    whyTitle: "Por qué el video vende más",
-    whySub: "Las fotos fijas pasan desapercibidas. El movimiento hace que el huésped imagine su estadía.",
-    b1Title: "Más atención en el feed",
-    b1Desc: "Las propiedades en movimiento retienen 3 veces más atención que las fotos estáticas.",
-    b2Title: "Cero costo de traslado",
-    b2Desc: "No necesitamos visitar tu casa u hotel. Trabajamos con las fotos que ya tienes en tu anuncio.",
-    b3Title: "Entrega rápida (48h)",
-    b3Desc: "Recibe tus videos editados con música y listos para publicar en Reels, TikTok y WhatsApp.",
-    workTitle: "Portafolio: 3 Propiedades Reales",
-    workSub: "Por defecto el video se reproduce solo. Haz clic en \"Fotos\" en cada cuadro para ver las fotos originales.",
-    p1Name: "Airbnb 01 — Suite Moderna",
-    p1Desc: "Muebles, iluminación y arquitectura 100% preservados a partir de las fotos originales.",
-    p2Name: "Airbnb 02 — Apartamento Frente al Mar",
-    p2Desc: "Tour completo por sala, dormitorio, cocina y balcón con vista a la playa.",
-    p3Badge: "Próximamente",
-    p3SoonText: "Nueva propiedad en producción",
-    p3Name: "Airbnb 03 — Próximo Proyecto",
-    p3Desc: "Espacio reservado para la tercera propiedad del portafolio.",
-    howTitle: "Cómo funciona",
-    s1Title: "Envía tu anuncio",
-    s1Desc: "Manda el enlace de tu anuncio en Airbnb (o tus mejores fotos).",
-    s2Title: "Aprueba la muestra gratis",
-    s2Desc: "Producimos una muestra gratuita de 15 segundos para que compruebes la calidad.",
-    s3Title: "Elige tu paquete y recibe",
-    s3Desc: "Elige el paquete ideal y recibe los videos finales en alta resolución en 48 horas.",
-    pricesTitle: "Paquetes y precios",
-    pkg1Title: "Paquete Esencial",
-    pkg1Sub: "Ideal para destacar tu anuncio.",
-    pkg1Price: "$29",
-    pkg1L1: "1 video tour de 15 a 20 segundos (3 ambientes animados)",
-    pkg1L2: "Formato vertical y horizontal para Reels y WhatsApp",
-    pkg1L3: "Música de fondo profesional",
-    pkg1Btn: "Solicitar Paquete Esencial",
-    pkgBadge: "Más vendido",
-    pkg2Title: "Paquete Completo",
-    pkg2Sub: "Tour completo más cortes para anuncios.",
-    pkg2Price: "$59",
-    pkg2L1: "1 video tour completo de 45 segundos (hasta 7 ambientes)",
-    pkg2L2: "2 cortes cortos de 15s para anuncios e Historias",
-    pkg2L3: "Textos discretos en los ambientes",
-    pkg2L4: "Entrega prioritaria",
-    pkg2Btn: "Solicitar Paquete Completo",
-    pkg3Title: "Anfitrión Pro",
-    pkg3Sub: "Para quienes tienen más de 2 propiedades.",
-    pkg3Price: "A consultar",
-    pkg3L1: "Paquete personalizado para varios anuncios",
-    pkg3L2: "Descuento progresivo por propiedad",
-    pkg3Btn: "Hablar por WhatsApp",
-    freeTitle: "¿Aún con dudas? Hago 1 video de 15 segundos de tu propiedad gratis antes de cerrar cualquier paquete.",
-    freeBtn: "Enviar Enlace de Mi Airbnb Ahora",
-    waMsg: "¡Hola! Quiero una muestra gratis de mi propiedad. Mi anuncio: "
-  }
-};
-</script>
-
-<header class="topbar" id="inicio">
-  <nav class="nav-links">
-    <a href="#inicio" data-i18n="navHome">INÍCIO</a>
-    <a href="#trabalhos" data-i18n="navWork">TRABALHOS</a>
-    <a href="#como-funciona" data-i18n="navHow">COMO FUNCIONA</a>
-    <a href="#precos" data-i18n="navPrices">PREÇOS</a>
-  </nav>
-
-  <div class="nav-actions">
-    <div class="lang-pill" role="group" aria-label="Idioma">
-      <button type="button" data-lang="pt" class="active">PT</button>
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="es">ES</button>
-    </div>
-    <button class="theme-icon-btn" id="themeToggle" type="button" aria-label="Alternar tema">
-      <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    </button>
-    <a class="nav-cta wa-link" href="#" data-i18n="navQuote">ORÇAR PROJETO</a>
-  </div>
-</header>
-
-<main>
-  <section class="wrap hero">
-    <div>
-      <h1 data-i18n="heroTitle">Transforme as fotos do seu Airbnb em vídeos que multiplicam suas reservas.</h1>
-      <p class="sub" data-i18n="heroSub">Sem equipe de filmagem e sem visitas ao imóvel. Pegamos as fotos que você já tem no anúncio e criamos tours em vídeo prontos para Airbnb, Instagram e WhatsApp.</p>
-      <a class="btn wa-link" href="#" data-i18n="heroBtn">Quero uma Prévia Grátis do Meu Imóvel</a>
-      <p class="note" data-i18n="heroNote">O vídeo roda automaticamente acima. Clique em "Fotos" para navegar pelas fotos originais usadas para criar este resultado.</p>
-    </div>
-    <div id="heroMedia"></div>
-  </section>
-
-  <section class="wrap">
-    <h2 data-i18n="whyTitle">Por que vídeo vende mais</h2>
-    <p data-i18n="whySub">Foto parada some no feed. Imóvel em movimento faz o hóspede parar e imaginar a estadia.</p>
-    <div class="grid3">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <h3 data-i18n="b1Title">Mais atenção no feed</h3>
-        <p data-i18n="b1Desc">Imóveis em movimento retêm 3x mais atenção do que fotos estáticas.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></div>
-        <h3 data-i18n="b2Title">Custo zero de deslocamento</h3>
-        <p data-i18n="b2Desc">Não precisamos ir até a sua casa ou pousada. Usamos as fotos que você já tem no anúncio.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
-        <h3 data-i18n="b3Title">Entrega rápida (48h)</h3>
-        <p data-i18n="b3Desc">Receba seus vídeos editados, com trilha sonora e prontos para postar no Reels, TikTok e WhatsApp.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap work" id="trabalhos">
-    <h2 data-i18n="workTitle">Portfólio: 3 Imóveis Reais</h2>
-    <p data-i18n="workSub">Por padrão o vídeo roda automaticamente. Clique em "Fotos" em cada quadro para inspecionar todas as fotos originais do imóvel.</p>
-    <div class="grid3" id="portfolio"></div>
-  </section>
-
-  <section class="wrap" id="como-funciona">
-    <h2 data-i18n="howTitle">Como funciona</h2>
-    <div class="steps">
-      <div class="step"><div><h3 data-i18n="s1Title">Envie seu anúncio</h3><p data-i18n="s1Desc">Mande o link do seu anúncio no Airbnb (ou as melhores fotos).</p></div></div>
-      <div class="step"><div><h3 data-i18n="s2Title">Aprove a amostra grátis</h3><p data-i18n="s2Desc">Produzimos uma amostra gratuita de 15 segundos para você aprovar a qualidade.</p></div></div>
-      <div class="step"><div><h3 data-i18n="s3Title">Escolha o pacote e receba</h3><p data-i18n="s3Desc">Você escolhe o pacote ideal e recebe os vídeos finais em alta resolução (4K/1080p) em até 48 horas.</p></div></div>
-    </div>
-  </section>
-
-  <section class="wrap prices" id="precos">
-    <h2 data-i18n="pricesTitle">Pacotes e preços</h2>
-    <div class="grid3">
-      <div class="card">
-        <h3 data-i18n="pkg1Title">Pacote Essencial</h3>
-        <p data-i18n="pkg1Sub">Ideal para destacar o anúncio.</p>
-        <div class="price" data-i18n="pkg1Price">R$ 97</div>
-        <ul>
-          <li data-i18n="pkg1L1">1 vídeo tour de 15 a 20 segundos (3 ambientes animados)</li>
-          <li data-i18n="pkg1L2">Formato vertical e horizontal para Reels e WhatsApp</li>
-          <li data-i18n="pkg1L3">Trilha sonora profissional</li>
-        </ul>
-        <a class="btn ghost wa-link" href="#" data-i18n="pkg1Btn">Solicitar Pacote Essencial</a>
-      </div>
-      <div class="card hot">
-        <span class="badge" data-i18n="pkgBadge">Mais vendido</span>
-        <h3 data-i18n="pkg2Title">Pacote Completo</h3>
-        <p data-i18n="pkg2Sub">Tour completo mais cortes para anunciar.</p>
-        <div class="price" data-i18n="pkg2Price">R$ 197</div>
-        <ul>
-          <li data-i18n="pkg2L1">1 vídeo tour completo de 45 segundos (até 7 ambientes)</li>
-          <li data-i18n="pkg2L2">2 cortes curtos de 15s para anúncios e Stories</li>
-          <li data-i18n="pkg2L3">Legendas discretas nos ambientes</li>
-          <li data-i18n="pkg2L4">Entrega prioritária</li>
-        </ul>
-        <a class="btn wa-link" href="#" data-i18n="pkg2Btn">Solicitar Pacote Completo</a>
-      </div>
-      <div class="card">
-        <h3 data-i18n="pkg3Title">Anfitrião Pro</h3>
-        <p data-i18n="pkg3Sub">Para quem tem mais de 2 imóveis.</p>
-        <div class="price" style="font-size: 1.5rem;" data-i18n="pkg3Price">Sob consulta</div>
-        <ul>
-          <li data-i18n="pkg3L1">Pacote personalizado para vários anúncios</li>
-          <li data-i18n="pkg3L2">Desconto progressivo por imóvel</li>
-        </ul>
-        <a class="btn ghost wa-link" href="#" data-i18n="pkg3Btn">Falar no WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="free">
-      <h2 data-i18n="freeTitle">Ainda na dúvida? Eu faço 1 vídeo de 15 segundos do seu imóvel de graça antes de você fechar qualquer pacote.</h2>
-      <a class="btn wa-link" href="#" data-i18n="freeBtn">Enviar Link do Meu Airbnb Agora</a>
-    </div>
-  </section>
-</main>
-
-<footer class="wrap">
-  <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
-  <a class="wa-link" href="#">WhatsApp</a>
-</footer>
-
-<a class="wa wa-link" href="#" aria-label="WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
-</a>
-
-<script>
-let currentLang = "pt";
-const root = document.documentElement;
-root.setAttribute("data-theme", "dark");
-
-const themeBtn = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
-
-function updateThemeIcon() {
-  const isDark = root.getAttribute("data-theme") === "dark";
-  themeIcon.innerHTML = isDark
-    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
-    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-}
-updateThemeIcon();
-
-themeBtn.addEventListener("click", () => {
-  const isDark = root.getAttribute("data-theme") === "dark";
-  root.setAttribute("data-theme", isDark ? "light" : "dark");
-  updateThemeIcon();
-});
-
-document.getElementById("igLink").href = CONFIG.instagram;
-
-const ytEmbedClean = id =>
-  `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1`;
-
-function buildMediaShowcase(container, projeto, titleText = "", descText = "") {
-  const t = I18N[currentLang];
-
-  // Se o quadro ainda não estiver ativo (Quadro 3 aguardando o próximo Airbnb)
-  if (!projeto.ativo) {
-    container.innerHTML = `
-      <div class="media-card">
-        <div class="soon-stage">
-          <span class="soon-badge">${t.p3Badge}</span>
-          <p style="font-weight:600; color:var(--ink);">${t.p3SoonText}</p>
-        </div>
-        <h3>${titleText}</h3>
-        <p>${descText}</p>
-      </div>
-    `;
-    return;
-  }
-
-  let photoIndex = 0;
-
-  const thumbsHtml = projeto.fotos
-    .map((src, i) => `<img src="${src}" data-idx="${i}" class="${i === 0 ? "active" : ""}" alt="Miniatura ${i + 1}">`)
-    .join("");
-
-  container.innerHTML = `
-    <div class="media-card">
-      <div class="stage">
-        <div class="status-pill">
-          <span class="dot-live"></span>
-          <span class="pill-label">${t.liveBadge}</span>
-        </div>
-
-        <div class="video-crop">
-          <video src="${projeto.videoLocal}" poster="${projeto.fotos[0]}" autoplay muted loop playsinline></video>
-        </div>
-
-        <div class="photo-gallery">
-          <img class="current-photo" src="${projeto.fotos[0]}" alt="Foto original do imóvel">
-          <button type="button" class="gal-arrow prev" aria-label="Anterior">‹</button>
-          <button type="button" class="gal-arrow next" aria-label="Próxima">›</button>
-          <span class="gal-counter">1 / ${projeto.fotos.length}</span>
-        </div>
-      </div>
-
-      <div class="media-controls">
-        <button type="button" class="tab-btn active btn-mode-video">${t.btnVideo}</button>
-        <button type="button" class="tab-btn btn-mode-photos">${t.btnPhotos} (${projeto.fotos.length})</button>
-      </div>
-
-      <div class="thumbs-strip">${thumbsHtml}</div>
-
-      ${titleText ? `<h3>${titleText}</h3><p>${descText}</p>` : ""}
-    </div>
-  `;
-
-  const videoCrop = container.querySelector(".video-crop");
-  const vidEl = videoCrop.querySelector("video");
-  vidEl.addEventListener("error", () => {
-    if (projeto.youtubeId) {
-      videoCrop.innerHTML = `<iframe src="${ytEmbedClean(projeto.youtubeId)}" allow="autoplay; encrypted-media"></iframe>`;
-    }
-  });
-
-  const gallery = container.querySelector(".photo-gallery");
-  const currentImg = container.querySelector(".current-photo");
-  const counter = container.querySelector(".gal-counter");
-  const thumbsStrip = container.querySelector(".thumbs-strip");
-  const thumbs = container.querySelectorAll(".thumbs-strip img");
-  const btnVideo = container.querySelector(".btn-mode-video");
-  const btnPhotos = container.querySelector(".btn-mode-photos");
-  const pillLabel = container.querySelector(".pill-label");
-  const dotLive = container.querySelector(".dot-live");
-
-  function showPhoto(idx) {
-    photoIndex = (idx + projeto.fotos.length) % projeto.fotos.length;
-    currentImg.src = projeto.fotos[photoIndex];
-    counter.textContent = `${photoIndex + 1} / ${projeto.fotos.length}`;
-    thumbs.forEach((th, i) => th.classList.toggle("active", i === photoIndex));
-  }
-
-  btnPhotos.addEventListener("click", () => {
-    gallery.classList.add("open");
-    thumbsStrip.classList.add("open");
-    btnPhotos.classList.add("active");
-    btnVideo.classList.remove("active");
-    pillLabel.textContent = I18N[currentLang].photoBadge;
-    dotLive.style.background = "#F59E0B";
-    showPhoto(photoIndex);
-  });
-
-  btnVideo.addEventListener("click", () => {
-    gallery.classList.remove("open");
-    thumbsStrip.classList.remove("open");
-    btnVideo.classList.add("active");
-    btnPhotos.classList.remove("active");
-    pillLabel.textContent = I18N[currentLang].liveBadge;
-    dotLive.style.background = "#22C55E";
-  });
-
-  container.querySelector(".gal-arrow.prev").addEventListener("click", () => showPhoto(photoIndex - 1));
-  container.querySelector(".gal-arrow.next").addEventListener("click", () => showPhoto(photoIndex + 1));
-  thumbs.forEach(th => {
-    th.addEventListener("click", () => showPhoto(Number(th.dataset.idx)));
-  });
-}
-
-function renderSiteMedia() {
-  const t = I18N[currentLang];
-  // Hero mantém o Quadro 1 (Suíte Moderna)
-  buildMediaShowcase(document.getElementById("heroMedia"), CONFIG.projetos[0]);
-
-  // Portfólio exibe os 3 quadros de Airbnbs diferentes
-  const port = document.getElementById("portfolio");
-  port.innerHTML = "";
-  const titles = [t.p1Name, t.p2Name, t.p3Name];
-  const descs = [t.p1Desc, t.p2Desc, t.p3Desc];
-
-  CONFIG.projetos.forEach((proj, idx) => {
-    const slot = document.createElement("div");
-    port.appendChild(slot);
-    buildMediaShowcase(slot, proj, titles[idx], descs[idx]);
-  });
-}
-
-function setLanguage(lang) {
-  currentLang = lang;
-  const t = I18N[lang];
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.dataset.i18n;
-    if (t[key]) el.textContent = t[key];
-  });
-  document.querySelectorAll(".wa-link").forEach(a => {
-    a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t.waMsg)}`;
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
-  document.querySelectorAll(".lang-pill button").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.lang === lang);
-  });
-  renderSiteMedia();
-}
-
-document.querySelectorAll(".lang-pill button").forEach(btn => {
-  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
-});
-
-setLanguage("pt");
-</script>
-</body>
-</html>
+    .badge { align-self: flex-start; background: var(--accent); color: #FFFFFF;
