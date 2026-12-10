@@ -545,4 +545,162 @@ const CONFIG = {
   </section>
 
   <section class="wrap work">
-    <h2>Vídeos
+    <h2>Vídeos em reprodução e aba de fotos</h2>
+    <p>O vídeo reproduz automaticamente sem linha divisória. Clique em "Ver fotos" para conferir as fotos originais do imóvel.</p>
+    <div class="grid2" id="portfolio"></div>
+  </section>
+
+  <section class="wrap">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div class="step"><div><h3>Envie seu anúncio</h3><p>Mande o link do seu anúncio no Airbnb (ou as melhores fotos).</p></div></div>
+      <div class="step"><div><h3>Aprove a amostra grátis</h3><p>Produzimos uma amostra gratuita de 15 segundos para você aprovar a qualidade.</p></div></div>
+      <div class="step"><div><h3>Escolha o pacote e receba</h3><p>Você escolhe o pacote ideal e recebe os vídeos finais em alta resolução (4K/1080p) em até 48 horas.</p></div></div>
+    </div>
+  </section>
+
+  <section class="wrap prices" id="precos">
+    <h2>Pacotes e preços</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>Pacote Essencial</h3>
+        <p>Ideal para destacar o anúncio no WhatsApp e redes.</p>
+        <div class="price" data-cfg="precoEssencial">R$ 97</div>
+        <ul>
+          <li>1 vídeo de apresentação de 15 a 20 segundos (até 3 ambientes animados)</li>
+          <li>Formato vertical para Reels e WhatsApp</li>
+          <li>Trilha sonora profissional</li>
+          <li>Entrega em até 48 horas</li>
+        </ul>
+        <a class="btn ghost" data-wa="msgEssencial" href="#">Solicitar Pacote Essencial</a>
+      </div>
+
+      <div class="card hot">
+        <span class="badge">Mais vendido</span>
+        <h3>Pacote Completo</h3>
+        <p>Tour completo mais corte curto para anúncios e Stories.</p>
+        <div class="price" data-cfg="precoCompleto">R$ 197</div>
+        <ul>
+          <li>1 vídeo tour completo de 30 a 45 segundos (até 6 ambientes)</li>
+          <li>1 corte curto de 15 segundos para anúncios e Stories</li>
+          <li>Legendas discretas em cada ambiente</li>
+          <li>Entrega prioritária em até 48 horas</li>
+        </ul>
+        <a class="btn" data-wa="msgCompleto" href="#">Solicitar Pacote Completo</a>
+      </div>
+
+      <div class="card">
+        <h3>Anfitrião Pro</h3>
+        <p>Para anfitriões com 3 ou mais imóveis.</p>
+        <div class="price" style="font-size: 1.5rem;" data-cfg="precoPro">Sob consulta</div>
+        <ul>
+          <li>Pacote personalizado para vários anúncios</li>
+          <li>Desconto progressivo por imóvel</li>
+          <li>Padrão visual para celular, WhatsApp e Instagram</li>
+        </ul>
+        <a class="btn ghost" data-wa="msgPro" href="#">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="free">
+      <h2>Ainda na dúvida? Eu faço 1 vídeo de 15 segundos do seu imóvel de graça antes de você fechar qualquer pacote.</h2>
+      <a class="btn" data-wa="msgLink" href="#">Enviar Link do Meu Airbnb Agora</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
+  <a data-wa="msgPrevia" href="#">WhatsApp</a>
+</footer>
+
+<a class="wa" data-wa="msgPrevia" href="#">WhatsApp</a>
+
+<script>
+const root = document.documentElement;
+const themeBtn = document.getElementById("themeToggle");
+
+function updateThemeLabel() {
+  const isDark = root.getAttribute("data-theme") === "dark";
+  themeBtn.textContent = isDark ? "Modo claro" : "Modo escuro";
+}
+
+themeBtn.addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  updateThemeLabel();
+});
+
+updateThemeLabel();
+
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG[a.dataset.wa] || "")}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+
+document.querySelectorAll("[data-cfg]").forEach(el => {
+  if (CONFIG[el.dataset.cfg]) el.textContent = CONFIG[el.dataset.cfg];
+});
+
+document.getElementById("igLink").href = CONFIG.instagram;
+
+function renderVideoView(el, item, wide) {
+  if (wide) el.classList.add("wide");
+
+  el.innerHTML = `
+    <span class="badge-live">Vídeo em reprodução</span>
+    <video src="${item.video}" poster="${item.poster || ""}" autoplay muted loop playsinline preload="metadata"></video>
+    <button class="photos-tab-btn" type="button">Ver fotos</button>
+  `;
+
+  const video = el.querySelector("video");
+  if (video) {
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+
+  el.querySelector(".photos-tab-btn").addEventListener("click", () => renderPhotosView(el, item, wide));
+}
+
+function renderPhotosView(el, item, wide) {
+  if (wide) el.classList.add("wide");
+  const listaFotos = (item.fotos && item.fotos.length ? item.fotos : [{ label: "Foto", src: item.poster }]).slice(0, 4);
+
+  el.innerHTML = `
+    <div class="photo-drawer">
+      <div class="drawer-top">
+        <span>Fotos originais do imóvel</span>
+        <button class="back-btn" type="button">← Voltar ao vídeo</button>
+      </div>
+      <div class="photo-grid">
+        ${listaFotos.map(f => `
+          <div class="photo-card">
+            <img src="${f.src}" alt="${f.label || "Foto"}" loading="lazy">
+            <span>${f.label || "Foto"}</span>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  el.querySelector(".back-btn").addEventListener("click", () => renderVideoView(el, item, wide));
+}
+
+renderVideoView(document.getElementById("heroFrame"), CONFIG.pares[0], false);
+
+const port = document.getElementById("portfolio");
+CONFIG.pares.forEach(p => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<div class="media-frame"></div><h3></h3><p></p>`;
+  card.querySelector("h3").textContent = p.nome;
+  card.querySelector("p").textContent = p.desc;
+  port.appendChild(card);
+  renderVideoView(card.querySelector(".media-frame"), p, true);
+});
+</script>
+</body>
+</html>
