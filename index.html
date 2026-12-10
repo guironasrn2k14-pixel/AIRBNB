@@ -16,18 +16,11 @@
       --line: #E7E3DA;
       --accent: #FF385C;
       --gold: #D97706;
+      --pill-bg: #EFECE6;
+      --pill-active: #1E293B;
+      --pill-active-ink: #FFFFFF;
       --font-d: 'Fraunces', Georgia, serif;
       --font-b: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #14161B;
-        --surface: #1C1F26;
-        --ink: #F3F1EC;
-        --muted: #A3ABBA;
-        --line: #2B2F38;
-      }
     }
 
     :root[data-theme="dark"] {
@@ -36,6 +29,9 @@
       --ink: #F3F1EC;
       --muted: #A3ABBA;
       --line: #2B2F38;
+      --pill-bg: #252A34;
+      --pill-active: #F3F1EC;
+      --pill-active-ink: #14161B;
     }
 
     * {
@@ -61,17 +57,17 @@
     }
 
     h1 {
-      font-size: clamp(2.1rem, 7vw, 3.5rem);
-      max-width: 16ch;
+      font-size: clamp(2rem, 6.5vw, 3.4rem);
+      max-width: 17ch;
     }
 
     h2 {
-      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-size: clamp(1.65rem, 4.8vw, 2.4rem);
       margin-bottom: 0.5rem;
     }
 
     h3 {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       margin-bottom: 0.35rem;
     }
 
@@ -89,6 +85,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       padding-top: 20px;
       padding-bottom: 12px;
@@ -101,14 +98,45 @@
       text-decoration: none;
     }
 
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      background: var(--pill-bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-pill button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 700 0.75rem var(--font-b);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-pill button.active {
+      background: var(--pill-active);
+      color: var(--pill-active-ink);
+    }
+
     .theme-btn {
-      min-height: 38px;
+      min-height: 36px;
       padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      font: 500 0.85rem var(--font-b);
+      font: 600 0.82rem var(--font-b);
       cursor: pointer;
     }
 
@@ -120,12 +148,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 52px;
-      padding: 0 24px;
+      min-height: 50px;
+      padding: 0 22px;
       border-radius: 999px;
       background: var(--accent);
       color: #FFFFFF;
-      font: 700 1rem var(--font-b);
+      font: 700 0.96rem var(--font-b);
       text-decoration: none;
       border: 0;
       cursor: pointer;
@@ -145,7 +173,7 @@
     }
 
     .hero p.sub {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       margin: 16px 0 22px;
       max-width: 48ch;
     }
@@ -199,6 +227,10 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    video::-webkit-media-controls {
+      display: none !important;
     }
 
     .photo {
@@ -267,7 +299,7 @@
       bottom: 14px;
       transform: translateX(-50%);
       z-index: 5;
-      min-height: 40px;
+      min-height: 38px;
       padding: 0 16px;
       border-radius: 999px;
       border: 0;
@@ -279,33 +311,74 @@
     }
 
     .play.back {
-      left: 12px;
-      top: 12px;
-      bottom: auto;
+      position: static;
       transform: none;
-      background: rgba(30, 41, 59, 0.92);
-      min-height: 36px;
-      padding: 0 14px;
+      background: #1E293B;
+      min-height: 32px;
+      padding: 0 12px;
     }
 
-    .cmp > video {
+    .gallery-view {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      background: #000000;
-      object-fit: cover;
+      z-index: 6;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
     }
 
-    .grid2, .grid3 {
+    .gallery-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      flex: 1;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+      min-height: 86px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: #0F172A;
+    }
+
+    .grid2 {
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 760px) {
+      .grid2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid3 {
       display: grid;
       gap: 16px;
       margin-top: 24px;
     }
 
     @media (min-width: 760px) {
-      .grid2 { grid-template-columns: repeat(2, 1fr); }
-      .grid3 { grid-template-columns: repeat(3, 1fr); }
+      .grid3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .card {
@@ -327,9 +400,18 @@
       font-weight: 700;
     }
 
-    .work .card { padding: 14px; }
-    .work h3 { margin: 12px 6px 2px; }
-    .work p { margin: 0 6px 6px; font-size: 0.92rem; }
+    .work .card {
+      padding: 14px;
+    }
+
+    .work h3 {
+      margin: 12px 6px 2px;
+    }
+
+    .work p {
+      margin: 0 6px 6px;
+      font-size: 0.92rem;
+    }
 
     .steps {
       display: grid;
@@ -383,7 +465,9 @@
       flex: 1;
     }
 
-    .card li { margin: 6px 0; }
+    .card li {
+      margin: 6px 0;
+    }
 
     .free {
       background: #1E293B;
@@ -419,20 +503,15 @@
       position: fixed;
       right: 18px;
       bottom: 18px;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
+      padding: 12px 18px;
+      border-radius: 999px;
       background: #25D366;
-      display: grid;
-      place-items: center;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
       z-index: 20;
-    }
-
-    .wa svg {
-      width: 28px;
-      height: 28px;
-      fill: #FFFFFF;
     }
   </style>
 </head>
@@ -442,43 +521,228 @@
 const CONFIG = {
   whatsapp: "5511999999999",
   instagram: "https://instagram.com/seuperfil",
-  precoEssencial: "R$ 97",
-  precoCompleto: "R$ 167",
-  precoPro: "Sob consulta",
-  msgPrevia: "Olá! Vi seu site e quero pedir uma prévia grátis de 15s do meu imóvel no Airbnb. Meu anúncio: ",
-  msgEssencial: "Olá! Quero solicitar o Pacote Essencial (R$ 97).",
-  msgCompleto: "Olá! Quero solicitar o Pacote Completo (R$ 167).",
-  msgPro: "Olá! Tenho mais de 2 imóveis e quero falar sobre o Pacote Anfitrião Pro.",
-  msgLink: "Olá! Segue o link do meu Airbnb para a amostra grátis de 15s: ",
+  precoEssencialBrl: 97,
+  precoCompletoBrl: 167,
+  usdRateFallback: 5.68,
   pares: [
     {
-      nome: "Imóvel 1 — Quarto e Ambientes",
-      desc: "Antes: foto original. Depois: vídeo gerado preservando móveis, cores e arquitetura.",
+      nome: "Card 01 — Quarto de Hotel",
+      desc: "Vídeo do quarto de hotel rodando automaticamente e 4 fotos do imóvel.",
       fotoAntes: "./foto-antes01.jpg",
-      videoDepois: "./video-depois.mp4"
+      videoDepois: "./video-quarto-hotel.mp4",
+      fotos4: [
+        "./foto-antes01.jpg",
+        "./foto-antes02.jpg",
+        "./foto-antes03.jpg",
+        "./foto-bath01.jpg"
+      ]
     },
     {
-      nome: "Imóvel 2 — Vista e Varanda",
-      desc: "Antes: foto original. Depois: vídeo gerado com movimento suave.",
+      nome: "Card 02 — Praia e Apartamento",
+      desc: "Vídeo da praia rodando automaticamente e 4 fotos do imóvel.",
       fotoAntes: "./vista_01.avif",
-      videoDepois: "./video-depois.mp4"
+      videoDepois: "./video-praia.mp4",
+      fotos4: [
+        "./vista_01.avif",
+        "./varanda_01.avif",
+        "./salaestar_01.avif",
+        "./quarto_01.avif"
+      ]
     }
   ]
+};
+
+const TEXTS = {
+  pt: {
+    brand: "Seu Imóvel em Movimento",
+    theme: "Tema",
+    h1: "Transforme as fotos do seu Airbnb em vídeos que multiplicam suas reservas.",
+    sub: "Sem equipe de filmagem, sem visitas ao imóvel e sem precisar sair de casa. Pegamos as suas fotos atuais e criamos tours virtuais cinematográficos prontos para Instagram, WhatsApp e anúncios.",
+    ctaHero: "Quero uma Prévia Grátis do Meu Imóvel",
+    noteHero: "Arraste para comparar: Antes (foto original) e Depois (vídeo gerado). Os móveis, as cores e a arquitetura do imóvel são preservados.",
+    tagBefore: "Antes",
+    subBefore: "Foto original",
+    tagAfter: "Depois",
+    subAfter: "Vídeo gerado",
+    viewPhotos: "Ver fotos",
+    backBtn: "← Voltar",
+    photosTitle: "4 fotos do imóvel",
+    whyTitle: "Por que vídeo vende mais",
+    whySub: "Foto parada some no feed. Imóvel em movimento faz o hóspede parar e imaginar a estadia.",
+    b1Title: "Mais atenção no feed",
+    b1Desc: "Imóveis em movimento retêm 3x mais atenção do que fotos estáticas.",
+    b2Title: "Custo zero de deslocamento",
+    b2Desc: "Não precisamos ir até a sua casa ou pousada. Usamos as fotos que você já tem no anúncio.",
+    b3Title: "Entrega rápida (48h)",
+    b3Desc: "Receba seus vídeos editados, com trilha sonora e prontos para postar no Reels, TikTok e enviar no WhatsApp para hóspedes.",
+    workTitle: "Antes e depois",
+    workSub: "O vídeo do resultado roda automaticamente e sem linha do tempo. Toque em \"Ver fotos\" para abrir as 4 fotos do imóvel.",
+    howTitle: "Como funciona",
+    s1Title: "Envie seu anúncio",
+    s1Desc: "Mande o link do seu anúncio no Airbnb (ou as melhores fotos).",
+    s2Title: "Aprove a amostra grátis",
+    s2Desc: "Produzimos uma amostra gratuita de 15 segundos para você aprovar a qualidade.",
+    s3Title: "Escolha o pacote e receba",
+    s3Desc: "Você escolhe o pacote ideal e recebe os vídeos finais em alta resolução (4K/1080p) em até 48 horas.",
+    pricesTitle: "Pacotes e preços",
+    pkg1Title: "Pacote Essencial",
+    pkg1Sub: "Ideal para destacar o anúncio.",
+    pkg1L1: "1 vídeo tour de 15 a 20 segundos (3 ambientes animados)",
+    pkg1L2: "Formato vertical para Reels e WhatsApp",
+    pkg1L3: "Trilha sonora profissional",
+    pkg1Btn: "Solicitar Pacote Essencial",
+    badgeHot: "Mais vendido",
+    pkg2Title: "Pacote Completo",
+    pkg2Sub: "Tour completo mais cortes para anunciar.",
+    pkg2L1: "1 vídeo tour completo de 45 segundos (até 7 ambientes animados)",
+    pkg2L2: "2 cortes curtos de 15s para anúncios e Stories",
+    pkg2L3: "Legendas discretas nos ambientes",
+    pkg2L4: "Entrega prioritária",
+    pkg2Btn: "Solicitar Pacote Completo",
+    pkg3Title: "Anfitrião Pro",
+    pkg3Sub: "Para quem tem mais de 2 imóveis.",
+    pkg3Price: "Sob consulta",
+    pkg3L1: "Pacote personalizado para vários anúncios",
+    pkg3L2: "Desconto progressivo por imóvel",
+    pkg3Btn: "Falar no WhatsApp",
+    freeTitle: "Ainda na dúvida? Eu faço 1 vídeo de 15 segundos do seu imóvel de graça antes de você fechar qualquer pacote.",
+    freeBtn: "Enviar Link do Meu Airbnb Agora",
+    waMsg: "Olá! Quero uma prévia grátis do meu imóvel no Airbnb. Meu anúncio: "
+  },
+  en: {
+    brand: "Your Property in Motion",
+    theme: "Theme",
+    h1: "Turn your Airbnb photos into videos that multiply your bookings.",
+    sub: "No film crew and no property visits. We use your existing listing photos to create video tours ready for Instagram, WhatsApp, and ads.",
+    ctaHero: "Get a Free Preview of My Property",
+    noteHero: "Drag to compare: Before (original photo) and After (generated video). Furniture, colors, and architecture stay preserved.",
+    tagBefore: "Before",
+    subBefore: "Original photo",
+    tagAfter: "After",
+    subAfter: "Generated video",
+    viewPhotos: "View photos",
+    backBtn: "← Back",
+    photosTitle: "4 property photos",
+    whyTitle: "Why video sells more",
+    whySub: "Static photos get scrolled past. Motion helps guests picture their stay.",
+    b1Title: "3x more feed attention",
+    b1Desc: "Properties in motion hold viewer attention 3x longer than static photos.",
+    b2Title: "Zero travel cost",
+    b2Desc: "No need to visit your property. We work from your current listing photos.",
+    b3Title: "Fast 48h delivery",
+    b3Desc: "Get edited videos with soundtrack ready for Reels, TikTok, and WhatsApp.",
+    workTitle: "Before and after",
+    workSub: "The result video plays automatically without a timeline bar. Tap \"View photos\" to inspect all 4 photos.",
+    howTitle: "How it works",
+    s1Title: "Send your listing",
+    s1Desc: "Share your Airbnb listing link (or your best photos).",
+    s2Title: "Approve your free sample",
+    s2Desc: "We create a free 15-second sample so you can check the quality.",
+    s3Title: "Choose a package & receive",
+    s3Desc: "Pick your package and receive final HD/4K videos within 48 hours.",
+    pricesTitle: "Packages & pricing",
+    pkg1Title: "Essential Package",
+    pkg1Sub: "Ideal to highlight your listing.",
+    pkg1L1: "1 tour video (15–20s, 3 animated spaces)",
+    pkg1L2: "Vertical format for Reels & WhatsApp",
+    pkg1L3: "Professional background music",
+    pkg1Btn: "Request Essential Package",
+    badgeHot: "Best seller",
+    pkg2Title: "Complete Package",
+    pkg2Sub: "Full tour plus short cuts for ads.",
+    pkg2L1: "1 full tour video (45s, up to 7 animated spaces)",
+    pkg2L2: "2 short 15s cuts for ads & Stories",
+    pkg2L3: "Discreet room labels",
+    pkg2L4: "Priority delivery",
+    pkg2Btn: "Request Complete Package",
+    pkg3Title: "Superhost Pro",
+    pkg3Sub: "For hosts with 2+ properties.",
+    pkg3Price: "Custom quote",
+    pkg3L1: "Custom bundle for multiple listings",
+    pkg3L2: "Progressive multi-property discount",
+    pkg3Btn: "Chat on WhatsApp",
+    freeTitle: "Still unsure? I will make a free 15-second video of your property before you commit to any package.",
+    freeBtn: "Send My Airbnb Link Now",
+    waMsg: "Hi! I want a free 15s preview of my Airbnb listing: "
+  },
+  es: {
+    brand: "Tu Propiedad en Movimiento",
+    theme: "Tema",
+    h1: "Transforma las fotos de tu Airbnb en videos que multiplican tus reservas.",
+    sub: "Sin equipo de grabación y sin visitas a la propiedad. Tomamos las fotos actuales de tu anuncio para crear tours en video listos para Instagram y WhatsApp.",
+    ctaHero: "Quiero una Muestra Gratis de Mi Propiedad",
+    noteHero: "Arrastra para comparar: Antes (foto original) y Después (video generado). Muebles, colores y arquitectura se mantienen.",
+    tagBefore: "Antes",
+    subBefore: "Foto original",
+    tagAfter: "Después",
+    subAfter: "Video generado",
+    viewPhotos: "Ver fotos",
+    backBtn: "← Volver",
+    photosTitle: "4 fotos de la propiedad",
+    whyTitle: "Por qué el video vende más",
+    whySub: "Las fotos fijas pasan desapercibidas. El movimiento ayuda al huésped a imaginar su estadía.",
+    b1Title: "Más atención en el feed",
+    b1Desc: "Las propiedades en movimiento retienen 3 veces más atención que las fotos estáticas.",
+    b2Title: "Cero costo de traslado",
+    b2Desc: "No necesitamos visitar la propiedad. Trabajamos con las fotos de tu anuncio.",
+    b3Title: "Entrega rápida (48h)",
+    b3Desc: "Recibe videos editados con música listos para Reels, TikTok y WhatsApp.",
+    workTitle: "Antes y después",
+    workSub: "El video del resultado se reproduce automáticamente sin barra de tiempo. Toca \"Ver fotos\" para ver las 4 fotos.",
+    howTitle: "Cómo funciona",
+    s1Title: "Envía tu anuncio",
+    s1Desc: "Envía el enlace de tu Airbnb (o tus mejores fotos).",
+    s2Title: "Aprueba la muestra gratis",
+    s2Desc: "Producimos una muestra gratis de 15 segundos para que compruebes la calidad.",
+    s3Title: "Elige tu paquete y recibe",
+    s3Desc: "Elige el paquete ideal y recibe los videos finales en alta resolución en 48 horas.",
+    pricesTitle: "Paquetes y precios",
+    pkg1Title: "Paquete Esencial",
+    pkg1Sub: "Ideal para destacar tu anuncio.",
+    pkg1L1: "1 video tour de 15 a 20 segundos (3 ambientes animados)",
+    pkg1L2: "Formato vertical para Reels y WhatsApp",
+    pkg1L3: "Música de fondo profesional",
+    pkg1Btn: "Solicitar Paquete Esencial",
+    badgeHot: "Más vendido",
+    pkg2Title: "Paquete Completo",
+    pkg2Sub: "Tour completo más cortes para anuncios.",
+    pkg2L1: "1 video tour completo de 45 segundos (hasta 7 ambientes)",
+    pkg2L2: "2 cortes cortos de 15s para anuncios e Historias",
+    pkg2L3: "Textos discretos en los ambientes",
+    pkg2L4: "Entrega prioritaria",
+    pkg2Btn: "Solicitar Paquete Completo",
+    pkg3Title: "Anfitrión Pro",
+    pkg3Sub: "Para quienes tienen más de 2 propiedades.",
+    pkg3Price: "A consultar",
+    pkg3L1: "Paquete personalizado para varios anuncios",
+    pkg3L2: "Descuento progresivo por propiedad",
+    pkg3Btn: "Hablar por WhatsApp",
+    freeTitle: "¿Aún con dudas? Hago 1 video de 15 segundos de tu propiedad gratis antes de cerrar cualquier paquete.",
+    freeBtn: "Enviar Enlace de Mi Airbnb Ahora",
+    waMsg: "¡Hola! Quiero una muestra gratis de 15s de mi propiedad en Airbnb: "
+  }
 };
 </script>
 
 <header class="wrap topbar">
-  <a class="brand" href="#">Seu Imóvel em Movimento</a>
-  <button class="theme-btn" id="themeToggle" type="button">Tema</button>
+  <a class="brand" href="#" data-t="brand">Seu Imóvel em Movimento</a>
+  <div class="top-controls">
+    <div class="lang-pill" role="group" aria-label="Idioma">
+      <button type="button" data-lang="pt" class="active">PT</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button" data-t="theme">Tema</button>
+  </div>
 </header>
 
 <main>
   <section class="wrap hero">
     <div>
-      <h1>Transforme as fotos do seu Airbnb em vídeos que multiplicam suas reservas.</h1>
-      <p class="sub">Sem equipe de filmagem, sem visitas ao imóvel e sem precisar sair de casa. Pegamos as suas fotos atuais e criamos tours virtuais cinematográficos prontos para Instagram, WhatsApp e anúncios.</p>
-      <a class="btn" data-wa="msgPrevia" href="#">Quero uma Prévia Grátis do Meu Imóvel</a>
-      <p class="note">Arraste para comparar: Antes (foto original) e Depois (vídeo gerado). Os móveis, as cores e a arquitetura do imóvel são preservados.</p>
+      <h1 data-t="h1">Transforme as fotos do seu Airbnb em vídeos que multiplicam suas reservas.</h1>
+      <p class="sub" data-t="sub">Sem equipe de filmagem, sem visitas ao imóvel e sem precisar sair de casa. Pegamos as suas fotos atuais e criamos tours virtuais cinematográficos prontos para Instagram, WhatsApp e anúncios.</p>
+      <a class="btn wa-link" href="#" data-t="ctaHero">Quero uma Prévia Grátis do Meu Imóvel</a>
+      <p class="note" data-t="noteHero">Arraste para comparar: Antes (foto original) e Depois (vídeo gerado). Os móveis, as cores e a arquitetura do imóvel são preservados.</p>
     </div>
     <div class="phone">
       <div class="cmp" id="heroCmp"></div>
@@ -486,136 +750,157 @@ const CONFIG = {
   </section>
 
   <section class="wrap">
-    <h2>Por que vídeo vende mais</h2>
-    <p>Foto parada some no feed. Imóvel em movimento faz o hóspede parar e imaginar a estadia.</p>
+    <h2 data-t="whyTitle">Por que vídeo vende mais</h2>
+    <p data-t="whySub">Foto parada some no feed. Imóvel em movimento faz o hóspede parar e imaginar a estadia.</p>
     <div class="grid3">
       <div class="card">
         <div class="icon">01</div>
-        <h3>Mais atenção no feed</h3>
-        <p>Imóveis em movimento retêm 3x mais atenção do que fotos estáticas.</p>
+        <h3 data-t="b1Title">Mais atenção no feed</h3>
+        <p data-t="b1Desc">Imóveis em movimento retêm 3x mais atenção do que fotos estáticas.</p>
       </div>
       <div class="card">
         <div class="icon">02</div>
-        <h3>Custo zero de deslocamento</h3>
-        <p>Não precisamos ir até a sua casa ou pousada. Usamos as fotos que você já tem no anúncio.</p>
+        <h3 data-t="b2Title">Custo zero de deslocamento</h3>
+        <p data-t="b2Desc">Não precisamos ir até a sua casa ou pousada. Usamos as fotos que você já tem no anúncio.</p>
       </div>
       <div class="card">
         <div class="icon">03</div>
-        <h3>Entrega rápida (48h)</h3>
-        <p>Receba seus vídeos editados, com trilha sonora e prontos para postar no Reels, TikTok e enviar no WhatsApp para hóspedes.</p>
+        <h3 data-t="b3Title">Entrega rápida (48h)</h3>
+        <p data-t="b3Desc">Receba seus vídeos editados, com trilha sonora e prontos para postar no Reels, TikTok e enviar no WhatsApp para hóspedes.</p>
       </div>
     </div>
   </section>
 
   <section class="wrap work">
-    <h2>Antes e depois</h2>
-    <p>Deslize para comparar o Antes (foto original) com o Depois (vídeo gerado). Os móveis, as cores e a arquitetura do imóvel são preservados.</p>
+    <h2 data-t="workTitle">Antes e depois</h2>
+    <p data-t="workSub">O vídeo do resultado roda automaticamente e sem linha do tempo. Toque em "Ver fotos" para abrir as 4 fotos do imóvel.</p>
     <div class="grid2" id="portfolio"></div>
   </section>
 
   <section class="wrap">
-    <h2>Como funciona</h2>
+    <h2 data-t="howTitle">Como funciona</h2>
     <div class="steps">
-      <div class="step"><div><h3>Envie seu anúncio</h3><p>Mande o link do seu anúncio no Airbnb (ou as melhores fotos).</p></div></div>
-      <div class="step"><div><h3>Aprove a amostra grátis</h3><p>Produzimos uma amostra gratuita de 15 segundos para você aprovar a qualidade.</p></div></div>
-      <div class="step"><div><h3>Escolha o pacote e receba</h3><p>Você escolhe o pacote ideal e recebe os vídeos finais em alta resolução (4K/1080p) em até 48 horas.</p></div></div>
+      <div class="step"><div><h3 data-t="s1Title">Envie seu anúncio</h3><p data-t="s1Desc">Mande o link do seu anúncio no Airbnb (ou as melhores fotos).</p></div></div>
+      <div class="step"><div><h3 data-t="s2Title">Aprove a amostra grátis</h3><p data-t="s2Desc">Produzimos uma amostra gratuita de 15 segundos para você aprovar a qualidade.</p></div></div>
+      <div class="step"><div><h3 data-t="s3Title">Escolha o pacote e receba</h3><p data-t="s3Desc">Você escolhe o pacote ideal e recebe os vídeos finais em alta resolução (4K/1080p) em até 48 horas.</p></div></div>
     </div>
   </section>
 
-  <section class="wrap prices" id="precos">
-    <h2>Pacotes e preços</h2>
+  <section class="wrap prices">
+    <h2 data-t="pricesTitle">Pacotes e preços</h2>
     <div class="grid3">
       <div class="card">
-        <h3>Pacote Essencial</h3>
-        <p>Ideal para destacar o anúncio no WhatsApp e redes.</p>
-        <div class="price" data-cfg="precoEssencial">R$ 97</div>
+        <h3 data-t="pkg1Title">Pacote Essencial</h3>
+        <p data-t="pkg1Sub">Ideal para destacar o anúncio.</p>
+        <div class="price" id="priceEssencial">R$ 97</div>
         <ul>
-          <li>1 vídeo de apresentação de 15 a 20 segundos (até 3 ambientes animados)</li>
-          <li>Formato vertical para Reels e WhatsApp</li>
-          <li>Trilha sonora profissional</li>
-          <li>Entrega em até 48 horas</li>
+          <li data-t="pkg1L1">1 vídeo tour de 15 a 20 segundos (3 ambientes animados)</li>
+          <li data-t="pkg1L2">Formato vertical para Reels e WhatsApp</li>
+          <li data-t="pkg1L3">Trilha sonora profissional</li>
         </ul>
-        <a class="btn ghost" data-wa="msgEssencial" href="#">Solicitar Pacote Essencial</a>
+        <a class="btn ghost wa-link" href="#" data-t="pkg1Btn">Solicitar Pacote Essencial</a>
       </div>
-
       <div class="card hot">
-        <span class="badge">Mais vendido</span>
-        <h3>Pacote Completo</h3>
-        <p>Tour completo mais corte curto para anúncios e Stories.</p>
-        <div class="price" data-cfg="precoCompleto">R$ 167</div>
+        <span class="badge" data-t="badgeHot">Mais vendido</span>
+        <h3 data-t="pkg2Title">Pacote Completo</h3>
+        <p data-t="pkg2Sub">Tour completo mais cortes para anunciar.</p>
+        <div class="price" id="priceCompleto">R$ 167</div>
         <ul>
-          <li>1 vídeo tour completo de 30 a 45 segundos (até 6 ambientes)</li>
-          <li>1 corte curto de 15 segundos para anúncios e Stories</li>
-          <li>Legendas discretas em cada ambiente</li>
-          <li>Entrega prioritária em até 48 horas</li>
+          <li data-t="pkg2L1">1 vídeo tour completo de 45 segundos (até 7 ambientes animados)</li>
+          <li data-t="pkg2L2">2 cortes curtos de 15s para anúncios e Stories</li>
+          <li data-t="pkg2L3">Legendas discretas nos ambientes</li>
+          <li data-t="pkg2L4">Entrega prioritária</li>
         </ul>
-        <a class="btn" data-wa="msgCompleto" href="#">Solicitar Pacote Completo</a>
+        <a class="btn wa-link" href="#" data-t="pkg2Btn">Solicitar Pacote Completo</a>
       </div>
-
       <div class="card">
-        <h3>Anfitrião Pro</h3>
-        <p>Para anfitriões com 3 ou mais imóveis.</p>
-        <div class="price" style="font-size: 1.5rem;" data-cfg="precoPro">Sob consulta</div>
+        <h3 data-t="pkg3Title">Anfitrião Pro</h3>
+        <p data-t="pkg3Sub">Para quem tem mais de 2 imóveis.</p>
+        <div class="price" style="font-size: 1.5rem;" data-t="pkg3Price">Sob consulta</div>
         <ul>
-          <li>Pacote personalizado para vários anúncios</li>
-          <li>Desconto progressivo por imóvel</li>
-          <li>Padrão visual para celular, WhatsApp e Instagram</li>
+          <li data-t="pkg3L1">Pacote personalizado para vários anúncios</li>
+          <li data-t="pkg3L2">Desconto progressivo por imóvel</li>
         </ul>
-        <a class="btn ghost" data-wa="msgPro" href="#">Falar no WhatsApp</a>
+        <a class="btn ghost wa-link" href="#" data-t="pkg3Btn">Falar no WhatsApp</a>
       </div>
     </div>
   </section>
 
   <section class="wrap">
     <div class="free">
-      <h2>Ainda na dúvida? Eu faço 1 vídeo de 15 segundos do seu imóvel de graça antes de você fechar qualquer pacote.</h2>
-      <a class="btn" data-wa="msgLink" href="#">Enviar Link do Meu Airbnb Agora</a>
+      <h2 data-t="freeTitle">Ainda na dúvida? Eu faço 1 vídeo de 15 segundos do seu imóvel de graça antes de você fechar qualquer pacote.</h2>
+      <a class="btn wa-link" href="#" data-t="freeBtn">Enviar Link do Meu Airbnb Agora</a>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
   <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
-  <a data-wa="msgPrevia" href="#">WhatsApp</a>
+  <a class="wa-link" href="#">WhatsApp</a>
 </footer>
 
-<a class="wa" data-wa="msgPrevia" href="#" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
-</a>
+<a class="wa wa-link" href="#">WhatsApp</a>
 
 <script>
+let currentLang = "pt";
+let currentRate = CONFIG.usdRateFallback;
+
 const root = document.documentElement;
 document.getElementById("themeToggle").addEventListener("click", () => {
   root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
 });
 
-document.querySelectorAll("[data-wa]").forEach(a => {
-  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG[a.dataset.wa] || "")}`;
-  a.target = "_blank";
-  a.rel = "noopener";
-});
-
-document.querySelectorAll("[data-cfg]").forEach(el => {
-  if (CONFIG[el.dataset.cfg]) el.textContent = CONFIG[el.dataset.cfg];
-});
-
 document.getElementById("igLink").href = CONFIG.instagram;
 
-function comparator(el, item, wide) {
+function formatPrice(brl, lang) {
+  if (lang === "pt") {
+    return new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+      maximumFractionDigits: 0
+    }).format(brl);
+  }
+  const val = Math.max(1, Math.round(brl / currentRate));
+  const locale = lang === "en" ? "en-US" : "es-419";
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0
+  }).format(val);
+}
+
+async function refreshRate(lang) {
+  if (lang === "pt") {
+    currentRate = 1;
+    return;
+  }
+  try {
+    const resp = await fetch("https://open.er-api.com/v6/latest/USD");
+    const json = await resp.json();
+    if (json && json.rates && json.rates.BRL) {
+      currentRate = Number(json.rates.BRL);
+      return;
+    }
+  } catch (err) {}
+  currentRate = CONFIG.usdRateFallback;
+}
+
+function renderComparator(el, item, wide) {
   if (wide) el.classList.add("wide");
+  const t = TEXTS[currentLang] || TEXTS.pt;
 
   el.innerHTML = `
     <div class="layer video">
       <video src="${item.videoDepois}" poster="${item.fotoAntes}" autoplay muted loop playsinline preload="metadata"></video>
     </div>
     <div class="layer photo">
-      <img src="${item.fotoAntes}" alt="Antes: foto original" loading="eager">
+      <img src="${item.fotoAntes}" alt="${t.subBefore}" loading="eager">
     </div>
-    <span class="tag l"><b>Antes</b><small>Foto original</small></span>
-    <span class="tag r"><b>Depois</b><small>Vídeo gerado</small></span>
+    <span class="tag l"><b>${t.tagBefore}</b><small>${t.subBefore}</small></span>
+    <span class="tag r"><b>${t.tagAfter}</b><small>${t.subAfter}</small></span>
     <div class="bar"></div>
-    <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
-    <button class="play" type="button">▶ Assistir ao vídeo</button>
+    <input type="range" min="0" max="100" value="50" aria-label="${t.tagBefore} / ${t.tagAfter}">
+    <button class="play" type="button">${t.viewPhotos}</button>
   `;
 
   el.style.setProperty("--cut", "50%");
@@ -625,29 +910,78 @@ function comparator(el, item, wide) {
   });
 
   const vid = el.querySelector("video");
-  if (vid) vid.play().catch(() => {});
+  if (vid) {
+    vid.play().catch(() => {});
+  }
 
-  el.querySelector(".play").addEventListener("click", () => {
-    el.innerHTML = `
-      <video src="${item.videoDepois}" poster="${item.fotoAntes}" controls autoplay playsinline></video>
-      <button class="play back" type="button">← Voltar</button>
-    `;
-    el.querySelector(".back").addEventListener("click", () => comparator(el, item, wide));
+  el.querySelector(".play").addEventListener("click", () => openFourPhotos(el, item, wide));
+}
+
+function openFourPhotos(el, item, wide) {
+  const t = TEXTS[currentLang] || TEXTS.pt;
+  const fotos = (item.fotos4 && item.fotos4.length ? item.fotos4 : [item.fotoAntes]).slice(0, 4);
+
+  el.innerHTML = `
+    <div class="gallery-view">
+      <div class="gallery-top">
+        <span>${t.photosTitle}</span>
+        <button class="play back" type="button">${t.backBtn}</button>
+      </div>
+      <div class="gallery-grid">
+        ${fotos.map((src, idx) => `<img src="${src}" alt="${item.nome} - ${idx + 1}" loading="lazy">`).join("")}
+      </div>
+    </div>
+  `;
+
+  el.querySelector(".back").addEventListener("click", () => renderComparator(el, item, wide));
+}
+
+function renderMediaSections() {
+  renderComparator(document.getElementById("heroCmp"), CONFIG.pares[0], false);
+  const port = document.getElementById("portfolio");
+  port.innerHTML = "";
+  CONFIG.pares.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<div class="cmp"></div><h3></h3><p></p>`;
+    card.querySelector("h3").textContent = p.nome;
+    card.querySelector("p").textContent = p.desc;
+    port.appendChild(card);
+    renderComparator(card.querySelector(".cmp"), p, true);
   });
 }
 
-comparator(document.getElementById("heroCmp"), CONFIG.pares[0], false);
+async function applyLanguage(lang) {
+  currentLang = lang;
+  await refreshRate(lang);
+  const t = TEXTS[lang] || TEXTS.pt;
 
-const port = document.getElementById("portfolio");
-CONFIG.pares.forEach(p => {
-  const card = document.createElement("div");
-  card.className = "card";
-  card.innerHTML = `<div class="cmp"></div><h3></h3><p></p>`;
-  card.querySelector("h3").textContent = p.nome;
-  card.querySelector("p").textContent = p.desc;
-  port.appendChild(card);
-  comparator(card.querySelector(".cmp"), p, true);
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const key = el.dataset.t;
+    if (t[key]) el.textContent = t[key];
+  });
+
+  document.getElementById("priceEssencial").textContent = formatPrice(CONFIG.precoEssencialBrl, lang);
+  document.getElementById("priceCompleto").textContent = formatPrice(CONFIG.precoCompletoBrl, lang);
+
+  document.querySelectorAll(".wa-link").forEach(a => {
+    a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t.waMsg)}`;
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  document.querySelectorAll(".lang-pill button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  renderMediaSections();
+}
+
+document.querySelectorAll(".lang-pill button").forEach(btn => {
+  btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
 });
+
+applyLanguage("pt");
 </script>
 </body>
 </html>
