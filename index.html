@@ -2,45 +2,57 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vídeos para Airbnb — Portfólio de Tours em Vídeo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vídeos cinematográficos para Airbnb a partir das suas fotos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F6F3EC;
+      --bg: #FAF9F6;
       --surface: #FFFFFF;
-      --surface-2: #EFECE4;
-      --ink: #17202A;
-      --muted: #566273;
-      --line: #E3DDD2;
+      --ink: #1E293B;
+      --muted: #5B6678;
+      --line: #E7E3DA;
       --accent: #FF385C;
-      --accent-hover: #E02648;
-      --gold: #B7791F;
+      --gold: #D97706;
       --font-d: 'Fraunces', Georgia, serif;
       --font-b: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
-    :root[data-theme="dark"] {
-      --bg: #101318;
-      --surface: #171B22;
-      --surface-2: #1E232D;
-      --ink: #F5F3EE;
-      --muted: #A4AEBE;
-      --line: #29303D;
-      --accent: #FF385C;
-      --accent-hover: #FF4D6D;
-      --gold: #E5A93C;
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #14161B;
+        --surface: #1C1F26;
+        --ink: #F3F1EC;
+        --muted: #A3ABBA;
+        --line: #2B2F38;
+      }
     }
 
-    * { box-sizing: border-box; margin: 0; }
-    html { scroll-behavior: smooth; }
+    :root[data-theme="dark"] {
+      --bg: #14161B;
+      --surface: #1C1F26;
+      --ink: #F3F1EC;
+      --muted: #A3ABBA;
+      --line: #2B2F38;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
 
     body {
       background: var(--bg);
       color: var(--ink);
-      font: 400 16px/1.6 var(--font-b);
+      font: 400 17px/1.6 var(--font-b);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -48,385 +60,723 @@
       font-family: var(--font-d);
       line-height: 1.15;
       font-weight: 700;
-      letter-spacing: -0.015em;
     }
 
-    h1 { font-size: clamp(2rem, 5vw, 3.2rem); max-width: 17ch; }
-    h2 { font-size: clamp(1.55rem, 3.8vw, 2.2rem); margin-bottom: 0.4rem; }
-    h3 { font-size: 1.18rem; margin-bottom: 0.35rem; }
-    p { color: var(--muted); }
-
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
-    header {
-      border-bottom: 1px solid var(--line);
-      background: var(--surface);
+    h1 {
+      font-size: clamp(2.1rem, 8vw, 3.6rem);
+      max-width: 16ch;
     }
 
-    .nav {
+    h2 {
+      font-size: clamp(1.7rem, 5.5vw, 2.5rem);
+      margin-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .wrap {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 0 20px;
+    }
+
+    header.topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      padding-top: 20px;
+      padding-bottom: 8px;
     }
 
     .brand {
-      font: 700 1.15rem var(--font-d);
+      font: 700 1.2rem var(--font-d);
       color: var(--ink);
       text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover { color: var(--ink); }
-
-    .nav-right {
-      display: flex;
-      gap: 8px;
-      align-items: center;
     }
 
     .theme-btn {
-      min-height: 36px;
-      padding: 0 12px;
+      min-height: 38px;
+      padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--ink);
-      font: 600 0.82rem var(--font-b);
+      font: 500 0.85rem var(--font-b);
       cursor: pointer;
+    }
+
+    section {
+      padding: 60px 0;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
-      padding: 0 22px;
+      min-height: 52px;
+      padding: 0 24px;
       border-radius: 999px;
       background: var(--accent);
       color: #FFFFFF;
-      font: 700 0.95rem var(--font-b);
+      font: 700 1rem var(--font-b);
       text-decoration: none;
       border: 0;
       cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn:hover { background: var(--accent-hover); }
-
-    .btn.sm {
-      min-height: 36px;
-      padding: 0 14px;
-      font-size: 0.82rem;
+    .btn:active {
+      transform: scale(0.97);
     }
 
     .btn.ghost {
       background: transparent;
       color: var(--ink);
-      border: 1.5px solid var(--line);
+      border: 1.5px solid var(--ink);
     }
 
-    .btn.ghost:hover { border-color: var(--ink); }
-
-    section { padding: 52px 0; }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      margin-bottom: 10px;
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
     }
 
     .hero {
       display: grid;
-      gap: 28px;
+      gap: 36px;
       align-items: center;
       padding-top: 32px;
     }
 
     .hero p.sub {
-      margin: 14px 0 22px;
-      font-size: 1.04rem;
+      font-size: 1.08rem;
+      margin: 18px 0 24px;
       max-width: 48ch;
     }
 
-    .checks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
+    .hero .note {
+      font-size: 0.9rem;
+      margin-top: 12px;
     }
 
     @media (min-width: 860px) {
-      .hero { grid-template-columns: 1.15fr 0.85fr; }
+      .hero {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
     }
 
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-    }
-
-    .frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
+    .phone {
+      width: min(295px, 80vw);
+      margin: 0 auto;
+      border: 9px solid #1E293B;
+      border-radius: 38px;
       overflow: hidden;
-      background: #0B0E14;
+      background: #000000;
+      box-shadow: 0 30px 60px -25px rgba(30, 41, 59, 0.45);
     }
 
-    .frame video,
-    .frame img {
+    .cmp {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      background: #0F172A;
+    }
+
+    .cmp.wide {
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+    }
+
+    .layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .layer img,
+    .layer video {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .caption-bar {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.86rem;
-      color: var(--muted);
+    .photo {
+      clip-path: inset(0 calc(100% - var(--cut, 50%)) 0 0);
+    }
+
+    .bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--cut, 50%);
+      width: 3px;
+      background: #FFFFFF;
+      z-index: 3;
+      pointer-events: none;
+      transform: translateX(-1.5px);
+    }
+
+    .bar::after {
+      content: "↔";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #1E293B;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .cmp input[type="range"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 4;
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      padding: 5px 10px;
+      border-radius: 14px;
+      line-height: 1.2;
+      font: 700 0.72rem var(--font-b);
+      background: rgba(255, 255, 255, 0.92);
+      color: #1E293B;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .tag.l {
+      left: 12px;
+    }
+
+    .tag.r {
+      right: 12px;
+    }
+
+    .tag small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.66rem;
+      color: #5B6678;
+    }
+
+    .play {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 5;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--accent);
+      color: #FFFFFF;
+      font: 700 0.84rem var(--font-b);
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .play.back {
+      left: 12px;
+      top: 12px;
+      bottom: auto;
+      transform: none;
+      background: rgba(30, 41, 59, 0.92);
+      min-height: 36px;
+      padding: 0 14px;
+    }
+
+    .dlink {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      z-index: 5;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1E293B;
+      font: 700 0.72rem var(--font-b);
+      text-decoration: none;
+    }
+
+    .cmp iframe,
+    .cmp > video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000000;
+      object-fit: cover;
     }
 
     .grid2 {
       display: grid;
-      gap: 20px;
-      margin-top: 22px;
+      gap: 18px;
+      margin-top: 28px;
     }
 
-    @media (min-width: 820px) {
-      .grid2 { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 760px) {
+      .grid2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .grid3 {
       display: grid;
-      gap: 18px;
-      margin-top: 22px;
+      gap: 16px;
+      margin-top: 28px;
     }
 
-    @media (min-width: 820px) {
-      .grid3 { grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 760px) {
+      .grid3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 22px;
+      padding: 24px;
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .work .card {
+      padding: 14px;
+    }
+
+    .work h3 {
+      margin: 12px 6px 2px;
+    }
+
+    .work p {
+      margin: 0 6px 6px;
+      font-size: 0.92rem;
+    }
+
+    .steps {
+      display: grid;
+      gap: 0;
+      margin-top: 26px;
+      counter-reset: step-counter;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .step::before {
+      counter-increment: step-counter;
+      content: counter(step-counter);
+      font: 700 1.6rem var(--font-d);
+      color: var(--accent);
+    }
+
+    .prices .card {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .portfolio-card { padding: 14px; }
-
-    .thumbs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-top: 2px;
+    .prices .card.hot {
+      border: 2px solid var(--accent);
     }
-
-    .thumbs img {
-      width: 52px;
-      height: 38px;
-      object-fit: cover;
-      border-radius: 6px;
-      flex-shrink: 0;
-      cursor: pointer;
-      opacity: 0.72;
-      border: 1.5px solid transparent;
-    }
-
-    .thumbs img.active {
-      opacity: 1;
-      border-color: var(--accent);
-    }
-
-    .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--accent);
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      font-size: 0.9rem;
-    }
-
-    .prices .card.hot { border: 2px solid var(--accent); }
 
     .badge {
       align-self: flex-start;
       background: var(--accent);
       color: #FFFFFF;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font: 700 0.78rem var(--font-b);
       padding: 4px 12px;
       border-radius: 999px;
     }
 
     .price {
-      font: 700 2rem var(--font-d);
+      font: 700 2.1rem var(--font-d);
       color: var(--ink);
     }
 
-    ul {
+    .card ul {
       padding-left: 1.1rem;
       color: var(--muted);
       flex: 1;
     }
 
-    li { margin: 6px 0; }
+    .card li {
+      margin: 6px 0;
+    }
 
-    .cta-banner {
-      background: #17202A;
+    .free {
+      background: #1E293B;
       color: #FFFFFF;
-      border-radius: 24px;
-      padding: 38px 24px;
+      border-radius: 28px;
+      padding: 44px 24px;
       text-align: center;
     }
 
-    .cta-banner h2 {
-      color: #FFFFFF;
+    .free h2 {
       max-width: 24ch;
-      margin: 0 auto 12px;
+      margin: 0 auto 22px;
+      color: #FFFFFF;
     }
 
-    .cta-banner p {
-      color: #CBD5E1;
-      max-width: 46ch;
-      margin: 0 auto 20px;
+    .free .btn {
+      width: 100%;
+      max-width: 360px;
     }
 
     footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 0 88px;
+      padding: 36px 0 110px;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
-    footer a { color: var(--ink); margin: 0 10px; }
+    footer a {
+      color: var(--ink);
+      margin: 0 12px;
+    }
 
-    .wa-float {
+    .wa {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: max(16px, env(safe-area-inset-right, 0px));
+      bottom: max(16px, env(safe-area-inset-bottom, 0px));
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
       background: #25D366;
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 12px 18px;
-      border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      z-index: 25;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      z-index: 20;
+    }
+
+    .wa svg {
+      width: 28px;
+      height: 28px;
+      fill: #FFFFFF;
     }
   </style>
 </head>
 <body>
 
 <script>
+const DRIVE = {
+  quarto_hotel_antes: "1SeANYfRAQHjlPTxLjNeAR9vBy_az_RM4",
+  quarto_hotel_depois: "1lButSwXycoO16OiQ_5nIFHzJzRbkWGNi",
+  praia_antes: "1n3wKGKQ6_HNDDH5qOVjJGQi_JX8bCiwH",
+  praia_depois: "1WqA0Av02KDfUddH1y5B1o3ZHnZbpyRUR"
+};
+
+const thumb = id => `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+const prev  = id => `https://drive.google.com/file/d/${id}/preview`;
+const view  = id => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
+
 const CONFIG = {
   whatsapp: "5511999999999",
   instagram: "https://instagram.com/seuperfil",
+  msgPrevia: "Olá! Quero uma prévia grátis do meu imóvel. Meu anúncio: ",
+  msgEssencial: "Olá! Quero o Pacote Essencial.",
+  msgCompleto: "Olá! Quero o Pacote Completo.",
+  msgPro: "Olá! Tenho mais de 2 imóveis e quero o Pacote Anfitrião Pro.",
+  msgLink: "Olá! Segue o link do meu Airbnb: ",
   precoEssencial: "R$ 97",
   precoCompleto: "R$ 197",
-  msgPrevia: "Olá! Vi seu site e quero pedir a prévia grátis de 15s do meu Airbnb. Meu anúncio: ",
-  msgEssencial: "Olá! Quero solicitar o Pacote Essencial (R$ 97).",
-  msgCompleto: "Olá! Quero solicitar o Pacote Completo (R$ 197).",
-  msgPro: "Olá! Tenho mais de 2 imóveis e quero falar sobre o Pacote Anfitrião Pro.",
-  msgLink: "Olá! Segue o link do meu Airbnb para a amostra grátis: ",
-  projetos: [
+  pares: [
     {
-      id: "imovel-1",
-      titulo: "Projeto 01 — Suíte e Ambientes",
-      descricao: "Vídeo gerado a partir das fotos originais, mantendo móveis, cores e layout do imóvel.",
-      video: "./video-depois.mp4",
-      poster: "./foto-antes01.jpg",
-      fotos: [
-        "./foto-antes01.jpg",
-        "./foto-antes02.jpg",
-        "./foto-antes03.jpg",
-        "./foto-bath01.jpg"
-      ]
+      nome: "Card 01 — Quarto de Hotel",
+      desc: "Vídeo do quarto de hotel gerado a partir das fotos originais, preservando cama, cores e layout.",
+      antes: DRIVE.quarto_hotel_antes,
+      depois: DRIVE.quarto_hotel_depois,
+      fotoLocal: "./foto-antes01.jpg",
+      videoLocal: "./video-quarto-hotel.mp4"
     },
     {
-      id: "imovel-2",
-      titulo: "Projeto 02 — Apartamento Frente Mar",
-      descricao: "Vídeo do imóvel acompanhado das fotos de vista, varanda, sala, quarto e área de serviço.",
-      video: "./video-praia.mp4",
-      poster: "./vista_01.avif",
-      fotos: [
-        "./vista_01.avif",
-        "./varanda_01.avif",
-        "./varanda_02.avif",
-        "./salaestar_01.avif",
-        "./salaestar_02.avif",
-        "./salaestar_06.avif",
-        "./salaestar_07.avif",
-        "./salaestar_08.avif",
-        "./salaestar_09.avif",
-        "./salaestar_10.avif",
-        "./quarto_01.avif",
-        "./servico_01.avif",
-        "./servico_02.avif"
-      ]
+      nome: "Card 02 — Praia e Apartamento",
+      desc: "Vídeo da praia e do apartamento gerado a partir das fotos originais, preservando vista e ambientes.",
+      antes: DRIVE.praia_antes,
+      depois: DRIVE.praia_depois,
+      fotoLocal: "./vista_01.avif",
+      videoLocal: "./video-praia.mp4"
     }
   ]
 };
 </script>
 
-<header>
-  <div class="nav">
-    <a class="brand" href="#">Airbnb em Vídeo</a>
-    <nav class="nav-links">
-      <a href="#portfolio">Portfólio</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#precos">Preços</a>
-    </nav>
-    <div class="nav-right">
-      <button class="theme-btn" id="themeBtn" type="button">Tema</button>
-      <a class="btn sm" data-wa="msgPrevia" href="#">Prévia grátis</a>
-    </div>
-  </div>
+<header class="wrap topbar">
+  <a class="brand" href="#">Seu Imóvel em Movimento</a>
+  <button class="theme-btn" id="themeToggle" type="button">Tema</button>
 </header>
 
 <main>
   <section class="wrap hero">
     <div>
-      <span class="eyebrow">Apresentação para anfitriões</span>
-      <h1>Transforme as fotos do seu Airbnb em vídeos prontos para divulgar.</h1>
-      <p class="sub">Sem visita ao imóvel e sem equipe de filmagem. Usamos as fotos atuais do anúncio para criar vídeos leves para WhatsApp, Instagram e Reels.</p>
-      <a class="btn" data-wa="msgPrevia" href="#">Quero uma Prévia Grátis do Meu Imóvel</a>
-      <div class="checks">
-        <span>
+      <h1>Transforme as fotos do seu Airbnb em vídeos que multiplicam suas reservas.</h1>
+      <p class="sub">Sem equipe de filmagem, sem visitas ao imóvel e sem precisar sair de casa. Pegamos as suas fotos atuais e criamos tours virtuais cinematográficos prontos para Instagram, WhatsApp e anúncios.</p>
+      <a class="btn" data-wa="msgPrevia">Quero uma Prévia Grátis do Meu Imóvel</a>
+      <p class="note">Arraste para comparar: Antes (foto original) e Depois (vídeo gerado). Os móveis, as cores e a arquitetura do imóvel são preservados.</p>
+    </div>
+    <div class="phone">
+      <div class="cmp" id="heroCmp"></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Por que vídeo vende mais</h2>
+    <p>Foto parada some no feed. Imóvel em movimento faz o hóspede parar e imaginar a estadia.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Mais atenção no feed</h3>
+        <p>Imóveis em movimento retêm 3x mais atenção do que fotos estáticas.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Custo zero de deslocamento</h3>
+        <p>Não precisamos ir até a sua casa ou pousada. Usamos as fotos que você já tem no anúncio.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+        <h3>Entrega rápida (48h)</h3>
+        <p>Receba seus vídeos editados, com trilha sonora e prontos para postar no Reels, TikTok e enviar no WhatsApp para hóspedes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap work">
+    <h2>Antes e depois</h2>
+    <p>Deslize para comparar o Antes (foto original) com o Depois (vídeo gerado). Card 01 com vídeo do quarto de hotel e Card 02 com vídeo da praia.</p>
+    <div class="grid2" id="portfolio"></div>
+  </section>
+
+  <section class="wrap">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div class="step"><div><h3>Envie seu anúncio</h3><p>Mande o link do seu anúncio no Airbnb (ou as melhores fotos).</p></div></div>
+      <div class="step"><div><h3>Aprove a amostra grátis</h3><p>Produzimos uma amostra gratuita de 15 segundos para você aprovar a qualidade.</p></div></div>
+      <div class="step"><div><h3>Escolha o pacote e receba</h3><p>Você escolhe o pacote ideal e recebe os vídeos finais em alta resolução (4K/1080p) em até 48 horas.</p></div></div>
+    </div>
+  </section>
+
+  <section class="wrap prices">
+    <h2>Pacotes e preços</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>Pacote Essencial</h3>
+        <p>Ideal para destacar o anúncio.</p>
+        <div class="price" data-cfg="precoEssencial"></div>
+        <ul>
+          <li>1 vídeo tour de 15 a 20 segundos (3 ambientes animados)</li>
+          <li>Formato vertical para Reels e WhatsApp</li>
+          <li>Trilha sonora profissional</li>
+        </ul>
+        <a class="btn ghost" data-wa="msgEssencial">Solicitar Pacote Essencial</a>
+      </div>
+      <div class="card hot">
+        <span class="badge">Mais vendido</span>
+        <h3>Pacote Completo</h3>
+        <p>Tour completo mais cortes para anunciar.</p>
+        <div class="price" data-cfg="precoCompleto"></div>
+        <ul>
+          <li>1 vídeo tour completo de 45 segundos (até 7 ambientes animados)</li>
+          <li>2 cortes curtos de 15s para anúncios e Stories</li>
+          <li>Legendas discretas nos ambientes</li>
+          <li>Entrega prioritária</li>
+        </ul>
+        <a class="btn" data-wa="msgCompleto">Solicitar Pacote Completo</a>
+      </div>
+      <div class="card">
+        <h3>Anfitrião Pro</h3>
+        <p>Para quem tem mais de 2 imóveis.</p>
+        <div class="price" style="font-size: 1.5rem;">Sob consulta</div>
+        <ul>
+          <li>Pacote personalizado para vários anúncios</li>
+          <li>Desconto progressivo por imóvel</li>
+        </ul>
+        <a class="btn ghost" data-wa="msgPro">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="free">
+      <h2>Ainda na dúvida? Eu faço 1 vídeo de 15 segundos do seu imóvel de graça antes de você fechar qualquer pacote.</h2>
+      <a class="btn" data-wa="msgLink">Enviar Link do Meu Airbnb Agora</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a data-ig href="#">Instagram</a>
+  <a data-wa="msgPrevia" href="#">WhatsApp</a>
+</footer>
+
+<a class="wa" data-wa="msgPrevia" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+</a>
+
+<script>
+const root = document.documentElement;
+const themeBtn = document.getElementById("themeToggle");
+themeBtn.addEventListener("click", () => {
+  const isDark = getComputedStyle(root).backgroundColor === "rgb(20, 22, 27)" || root.getAttribute("data-theme") === "dark";
+  root.setAttribute("data-theme", isDark ? "light" : "dark");
+});
+
+const wa = key => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG[key] || "")}`;
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = wa(a.dataset.wa);
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+document.querySelectorAll("[data-cfg]").forEach(el => {
+  el.textContent = CONFIG[el.dataset.cfg] || "";
+});
+document.querySelectorAll("[data-ig]").forEach(a => {
+  a.href = CONFIG.instagram;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+
+function buildPhotoHtml(item) {
+  const src = item.fotoLocal || thumb(item.antes);
+  return `<img class="img-antes" src="${src}" alt="Antes: foto original" loading="lazy" referrerpolicy="no-referrer">`;
+}
+
+function buildAfterHtml(item) {
+  if (item.videoLocal) {
+    return `<video class="vid-depois" src="${item.videoLocal}#t=0.001" poster="${item.fotoLocal || thumb(item.depois)}" preload="metadata" muted loop playsinline></video>`;
+  }
+  return `<img class="img-depois" src="${thumb(item.depois)}" alt="Depois: vídeo gerado" loading="lazy" referrerpolicy="no-referrer">`;
+}
+
+function comparator(el, item, wide) {
+  if (wide) el.classList.add("wide");
+  el.innerHTML = `
+    <div class="layer video">${buildAfterHtml(item)}</div>
+    <div class="layer photo">${buildPhotoHtml(item)}</div>
+    <span class="tag l"><b>Antes</b><small>Foto original</small></span>
+    <span class="tag r"><b>Depois</b><small>Vídeo gerado</small></span>
+    <div class="bar"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Comparar antes (foto original) e depois (vídeo gerado)">
+    <button class="play" type="button">▶ Assistir ao vídeo</button>
+  `;
+
+  el.style.setProperty("--cut", "50%");
+  const range = el.querySelector("input[type='range']");
+  range.addEventListener("input", e => {
+    el.style.setProperty("--cut", `${e.target.value}%`);
+  });
+
+  const imgAntes = el.querySelector(".img-antes");
+  if (imgAntes) {
+    imgAntes.addEventListener("error", () => {
+      if (item.fotoLocal && imgAntes.src.indexOf(item.fotoLocal.replace("./", "")) !== -1) {
+        imgAntes.src = thumb(item.antes);
+      }
+    }, { once: true });
+  }
+
+  const v = el.querySelector("video.vid-depois");
+  const rodar = () => {
+    if (!v) return;
+    const promise = v.play();
+    if (promise && promise.catch) promise.catch(() => {});
+  };
+
+  if (v) {
+    v.addEventListener("error", () => {
+      el.querySelector(".layer.video").innerHTML = `<img class="img-depois" src="${thumb(item.depois)}" alt="Depois: vídeo gerado" loading="lazy" referrerpolicy="no-referrer">`;
+    }, { once: true });
+    el.addEventListener("pointerenter", rodar);
+    el.addEventListener("pointerleave", e => {
+      if (e.pointerType === "mouse") v.pause();
+    });
+    range.addEventListener("input", rodar);
+  }
+
+  el.querySelector(".play").addEventListener("click", () => tocar(el, item, wide));
+}
+
+function tocar(el, item, wide) {
+  if (item.videoLocal) {
+    el.innerHTML = `
+      <video src="${item.videoLocal}" poster="${item.fotoLocal || thumb(item.depois)}" controls autoplay playsinline></video>
+      <button class="play back" type="button">← Voltar</button>
+    `;
+    el.querySelector("video").addEventListener("error", () => tocar(el, { ...item, videoLocal: "" }, wide), { once: true });
+    el.querySelector(".back").addEventListener("click", () => comparator(el, item, wide));
+    return;
+  }
+
+  el.innerHTML = `
+    <iframe src="${prev(item.depois)}" allow="autoplay; fullscreen" allowfullscreen title="Depois: vídeo gerado"></iframe>
+    <button class="play back" type="button">← Voltar</button>
+    <a class="dlink" href="${view(item.depois)}" target="_blank" rel="noopener">Abrir no Google Drive</a>
+  `;
+  el.querySelector(".back").addEventListener("click", () => comparator(el, item, wide));
+}
+
+comparator(document.getElementById("heroCmp"), CONFIG.pares[0], false);
+
+const port = document.getElementById("portfolio");
+CONFIG.pares.forEach(p => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<div class="cmp"></div><h3></h3><p></p>`;
+  card.querySelector("h3").textContent = p.nome;
+  card.querySelector("p").textContent = p.desc;
+  port.appendChild(card);
+  comparator(card.querySelector(".cmp"), p, true);
+});
+</script>
+</body>
+</html>
