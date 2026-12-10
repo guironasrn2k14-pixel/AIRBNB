@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root {
+    :root,
+    :root[data-theme="light"] {
       --bg: #FAF9F6;
       --surface: #FFFFFF;
       --ink: #1E293B;
@@ -16,26 +17,24 @@
       --line: #E7E3DA;
       --accent: #FF385C;
       --gold: #D97706;
+      --cta-box: #1E293B;
+      --cta-ink: #FFFFFF;
       --font-d: 'Fraunces', Georgia, serif;
       --font-b: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #14161B;
-        --surface: #1C1F26;
-        --ink: #F3F1EC;
-        --muted: #A3ABBA;
-        --line: #2B2F38;
-      }
+      color-scheme: light;
     }
 
     :root[data-theme="dark"] {
-      --bg: #14161B;
-      --surface: #1C1F26;
+      --bg: #111318;
+      --surface: #1A1D24;
       --ink: #F3F1EC;
-      --muted: #A3ABBA;
-      --line: #2B2F38;
+      --muted: #A9B1C1;
+      --line: #2C313C;
+      --accent: #FF385C;
+      --gold: #F59E0B;
+      --cta-box: #222733;
+      --cta-ink: #F8FAFC;
+      color-scheme: dark;
     }
 
     * {
@@ -45,21 +44,24 @@
 
     html {
       scroll-behavior: smooth;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background-color: var(--bg);
+      color: var(--ink);
     }
 
     body {
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--ink);
       font: 400 17px/1.6 var(--font-b);
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     h1, h2, h3 {
       font-family: var(--font-d);
       line-height: 1.15;
       font-weight: 700;
+      color: var(--ink);
     }
 
     h1 {
@@ -93,7 +95,8 @@
       justify-content: space-between;
       gap: 12px;
       padding-top: 20px;
-      padding-bottom: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
     }
 
     .brand {
@@ -104,17 +107,22 @@
 
     .theme-btn {
       min-height: 38px;
-      padding: 0 14px;
+      padding: 0 16px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      font: 500 0.85rem var(--font-b);
+      font: 600 0.85rem var(--font-b);
       cursor: pointer;
     }
 
+    main, section, header, footer {
+      background-color: transparent;
+      color: var(--ink);
+    }
+
     section {
-      padding: 60px 0;
+      padding: 56px 0;
     }
 
     .btn {
@@ -172,232 +180,5 @@
       }
     }
 
-    /* Moldura celular e player em vídeo contínuo sem linha divisória */
     .phone {
       width: min(295px, 80vw);
-      margin: 0 auto;
-      border: 9px solid #1E293B;
-      border-radius: 38px;
-      overflow: hidden;
-      background: #000000;
-      box-shadow: 0 30px 60px -25px rgba(30, 41, 59, 0.45);
-    }
-
-    .media-frame {
-      position: relative;
-      aspect-ratio: 9 / 16;
-      overflow: hidden;
-      background: #0F172A;
-    }
-
-    .media-frame.wide {
-      aspect-ratio: 4 / 3;
-      border-radius: 16px;
-    }
-
-    .media-frame video,
-    .media-frame iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border: 0;
-      display: block;
-      background: #000000;
-    }
-
-    .badge-live {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 3;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font: 700 0.72rem var(--font-b);
-      background: rgba(255, 255, 255, 0.92);
-      color: #1E293B;
-      pointer-events: none;
-    }
-
-    .photos-tab-btn {
-      position: absolute;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      z-index: 4;
-      min-height: 40px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: 0;
-      background: var(--accent);
-      color: #FFFFFF;
-      font: 700 0.84rem var(--font-b);
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    .photo-drawer {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      background: var(--surface);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      overflow-y: auto;
-    }
-
-    .drawer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .back-btn {
-      min-height: 34px;
-      padding: 0 13px;
-      border-radius: 999px;
-      border: 0;
-      background: #1E293B;
-      color: #FFFFFF;
-      font: 700 0.78rem var(--font-b);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      flex: 1;
-    }
-
-    .photo-card {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #0F172A;
-      min-height: 88px;
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-card span {
-      position: absolute;
-      left: 6px;
-      bottom: 6px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.82);
-      color: #FFFFFF;
-      font-size: 0.68rem;
-      font-weight: 700;
-    }
-
-    .fail {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .fail .btn {
-      min-height: 42px;
-      font-size: 0.82rem;
-      padding: 0 16px;
-    }
-
-    .grid3 {
-      display: grid;
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    @media (min-width: 760px) {
-      .grid3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 24px;
-    }
-
-    .icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      margin-bottom: 14px;
-    }
-
-    .icon svg {
-      width: 24px;
-      height: 24px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .work .card {
-      padding: 14px;
-    }
-
-    .work h3 {
-      margin: 12px 6px 2px;
-    }
-
-    .work p {
-      margin: 0 6px 6px;
-      font-size: 0.92rem;
-    }
-
-    .steps {
-      display: grid;
-      gap: 0;
-      margin-top: 26px;
-      counter-reset: step-counter;
-    }
-
-    .step {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 16px;
-      padding: 20px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .step::before {
-      counter-increment: step-counter;
-      content: counter(step-counter);
-      font: 700 1.6rem var(--font-d);
-      color: var(--accent);
-    }
