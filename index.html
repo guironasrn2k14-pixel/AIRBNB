@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,8 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root,
-    :root[data-theme="light"] {
+    :root {
       --bg: #FAF9F6;
       --surface: #FFFFFF;
       --ink: #1E293B;
@@ -17,24 +16,26 @@
       --line: #E7E3DA;
       --accent: #FF385C;
       --gold: #D97706;
-      --cta-box: #1E293B;
-      --cta-ink: #FFFFFF;
       --font-d: 'Fraunces', Georgia, serif;
       --font-b: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #14161B;
+        --surface: #1C1F26;
+        --ink: #F3F1EC;
+        --muted: #A3ABBA;
+        --line: #2B2F38;
+      }
     }
 
     :root[data-theme="dark"] {
-      --bg: #111318;
-      --surface: #1A1D24;
+      --bg: #14161B;
+      --surface: #1C1F26;
       --ink: #F3F1EC;
-      --muted: #A9B1C1;
-      --line: #2C313C;
-      --accent: #FF385C;
-      --gold: #F59E0B;
-      --cta-box: #222733;
-      --cta-ink: #F8FAFC;
-      color-scheme: dark;
+      --muted: #A3ABBA;
+      --line: #2B2F38;
     }
 
     * {
@@ -44,24 +45,21 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg);
-      color: var(--ink);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--ink);
       font: 400 17px/1.6 var(--font-b);
       -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     h1, h2, h3 {
       font-family: var(--font-d);
       line-height: 1.15;
       font-weight: 700;
-      color: var(--ink);
     }
 
     h1 {
@@ -95,8 +93,7 @@
       justify-content: space-between;
       gap: 12px;
       padding-top: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
     }
 
     .brand {
@@ -107,22 +104,17 @@
 
     .theme-btn {
       min-height: 38px;
-      padding: 0 16px;
+      padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      font: 600 0.85rem var(--font-b);
+      font: 500 0.85rem var(--font-b);
       cursor: pointer;
     }
 
-    main, section, header, footer {
-      background-color: transparent;
-      color: var(--ink);
-    }
-
     section {
-      padding: 56px 0;
+      padding: 60px 0;
     }
 
     .btn {
@@ -180,21 +172,22 @@
       }
     }
 
+    /* Moldura celular e player em vídeo contínuo sem linha divisória */
     .phone {
       width: min(295px, 80vw);
       margin: 0 auto;
-      border: 9px solid var(--ink);
+      border: 9px solid #1E293B;
       border-radius: 38px;
       overflow: hidden;
-      background: var(--surface);
-      box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.35);
+      background: #000000;
+      box-shadow: 0 30px 60px -25px rgba(30, 41, 59, 0.45);
     }
 
     .media-frame {
       position: relative;
       aspect-ratio: 9 / 16;
       overflow: hidden;
-      background: var(--line);
+      background: #0F172A;
     }
 
     .media-frame.wide {
@@ -202,13 +195,16 @@
       border-radius: 16px;
     }
 
-    .media-frame video {
+    .media-frame video,
+    .media-frame iframe {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border: 0;
       display: block;
+      background: #000000;
     }
 
     .badge-live {
@@ -219,9 +215,8 @@
       padding: 5px 11px;
       border-radius: 999px;
       font: 700 0.72rem var(--font-b);
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      color: #1E293B;
       pointer-events: none;
     }
 
@@ -240,7 +235,7 @@
       font: 700 0.84rem var(--font-b);
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     .photo-drawer {
@@ -248,7 +243,6 @@
       inset: 0;
       z-index: 5;
       background: var(--surface);
-      color: var(--ink);
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -270,9 +264,9 @@
       min-height: 34px;
       padding: 0 13px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
+      border: 0;
+      background: #1E293B;
+      color: #FFFFFF;
       font: 700 0.78rem var(--font-b);
       cursor: pointer;
       white-space: nowrap;
@@ -289,7 +283,7 @@
       position: relative;
       border-radius: 10px;
       overflow: hidden;
-      background: var(--line);
+      background: #0F172A;
       min-height: 88px;
     }
 
@@ -306,27 +300,47 @@
       bottom: 6px;
       padding: 2px 8px;
       border-radius: 999px;
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.82);
+      color: #FFFFFF;
       font-size: 0.68rem;
       font-weight: 700;
     }
 
-    .grid2, .grid3 {
+    .fail {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .fail .btn {
+      min-height: 42px;
+      font-size: 0.82rem;
+      padding: 0 16px;
+    }
+
+    .grid3 {
       display: grid;
       gap: 16px;
-      margin-top: 24px;
+      margin-top: 28px;
     }
 
     @media (min-width: 760px) {
-      .grid2 { grid-template-columns: repeat(2, 1fr); }
-      .grid3 { grid-template-columns: repeat(3, 1fr); }
+      .grid3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .card {
       background: var(--surface);
-      color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 24px;
@@ -336,12 +350,21 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
       color: var(--accent);
       display: grid;
       place-items: center;
       margin-bottom: 14px;
-      font-weight: 700;
+    }
+
+    .icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .work .card {
@@ -360,7 +383,7 @@
     .steps {
       display: grid;
       gap: 0;
-      margin-top: 24px;
+      margin-top: 26px;
       counter-reset: step-counter;
     }
 
@@ -368,7 +391,7 @@
       display: grid;
       grid-template-columns: 44px 1fr;
       gap: 16px;
-      padding: 18px 0;
+      padding: 20px 0;
       border-top: 1px solid var(--line);
     }
 
@@ -414,9 +437,8 @@
     }
 
     .free {
-      background: var(--cta-box);
-      color: var(--cta-ink);
-      border: 1px solid var(--line);
+      background: #1E293B;
+      color: #FFFFFF;
       border-radius: 28px;
       padding: 44px 24px;
       text-align: center;
@@ -425,7 +447,7 @@
     .free h2 {
       max-width: 24ch;
       margin: 0 auto 22px;
-      color: var(--cta-ink);
+      color: #FFFFFF;
     }
 
     .free .btn {
@@ -437,7 +459,6 @@
       padding: 36px 0 110px;
       text-align: center;
       font-size: 0.92rem;
-      border-top: 1px solid var(--line);
     }
 
     footer a {
@@ -447,66 +468,90 @@
 
     .wa {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      padding: 12px 18px;
-      border-radius: 999px;
+      right: max(16px, env(safe-area-inset-right, 0px));
+      bottom: max(16px, env(safe-area-inset-bottom, 0px));
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
       background: #25D366;
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
       z-index: 20;
+    }
+
+    .wa svg {
+      width: 28px;
+      height: 28px;
+      fill: #FFFFFF;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
     }
   </style>
 </head>
 <body>
 
+<!-- ============ CONFIGURAÇÃO: edite só aqui ============ -->
 <script>
+const DRIVE = {
+  imovel1_antes:  "1SeANYfRAQHjlPTxLjNeAR9vBy_az_RM4",
+  imovel1_depois: "1lButSwXycoO16OiQ_5nIFHzJzRbkWGNi",
+  imovel2_antes:  "1n3wKGKQ6_HNDDH5qOVjJGQi_JX8bCiwH",
+  imovel2_depois: "1WqA0Av02KDfUddH1y5B1o3ZHnZbpyRUR"
+};
+
+const thumb = id => `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+const view  = id => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
+
 const CONFIG = {
   whatsapp: "5511999999999",
   instagram: "https://instagram.com/seuperfil",
+  msgPrevia: "Olá! Quero uma prévia grátis do meu imóvel. Meu anúncio: ",
+  msgEssencial: "Olá! Quero o Pacote Essencial (R$ 97).",
+  msgCompleto: "Olá! Quero o Pacote Completo (R$ 167).",
+  msgPro: "Olá! Tenho mais de 2 imóveis e quero o Pacote Anfitrião Pro.",
+  msgLink: "Olá! Segue o link do meu Airbnb: ",
   precoEssencial: "R$ 97",
-  precoCompleto: "R$ 197",
-  precoPro: "Sob consulta",
-  msgPrevia: "Olá! Vi seu site e quero uma prévia grátis de 15s do meu imóvel no Airbnb. Meu anúncio: ",
-  msgEssencial: "Olá! Quero solicitar o Pacote Essencial (R$ 97).",
-  msgCompleto: "Olá! Quero solicitar o Pacote Completo (R$ 197).",
-  msgPro: "Olá! Tenho mais de 2 imóveis e quero falar sobre o Pacote Anfitrião Pro.",
-  msgLink: "Olá! Segue o link do meu Airbnb para a amostra grátis de 15s: ",
+  precoCompleto: "R$ 167",
   pares: [
     {
       nome: "Imóvel 1 — Ambientes Integrados",
       desc: "Vídeo rodando automaticamente. Clique em \"Ver fotos\" para ver as fotos originais do imóvel.",
-      video: "./video-depois.mp4",
+      videoLocal: "./video-depois.mp4",
       poster: "./foto-antes01.jpg",
+      depoisDrive: DRIVE.imovel1_depois,
       fotos: [
-        { label: "Foto 1", src: "./foto-antes01.jpg" },
-        { label: "Foto 2", src: "./foto-antes02.jpg" },
-        { label: "Foto 3", src: "./foto-antes03.jpg" },
-        { label: "Vista", src: "./vista_01.avif" }
+        { label: "Antes 01", src: "./foto-antes01.jpg", fallback: thumb(DRIVE.imovel1_antes) },
+        { label: "Antes 02", src: "./foto-antes02.jpg", fallback: thumb(DRIVE.imovel1_antes) },
+        { label: "Antes 03", src: "./foto-antes03.jpg", fallback: thumb(DRIVE.imovel1_antes) },
+        { label: "Vista", src: "./vista_01.avif", fallback: thumb(DRIVE.imovel2_antes) }
       ]
     },
     {
       nome: "Imóvel 2 — Vista, Varanda e Ambientes",
       desc: "Vídeo rodando automaticamente. Clique em \"Ver fotos\" para ver as fotos originais do imóvel.",
-      video: "./video-depois.mp4",
+      videoLocal: "./video-depois.mp4",
       poster: "./vista_01.avif",
+      depoisDrive: DRIVE.imovel2_depois,
       fotos: [
-        { label: "Vista", src: "./vista_01.avif" },
-        { label: "Varanda", src: "./varanda_01.avif" },
-        { label: "Sala", src: "./salaestar_01.avif" },
-        { label: "Quarto", src: "./quarto_01.avif" }
+        { label: "Vista", src: "./vista_01.avif", fallback: thumb(DRIVE.imovel2_antes) },
+        { label: "Varanda", src: "./varanda_01.avif", fallback: thumb(DRIVE.imovel2_antes) },
+        { label: "Sala", src: "./salaestar_01.avif", fallback: thumb(DRIVE.imovel1_antes) },
+        { label: "Quarto", src: "./quarto_01.avif", fallback: thumb(DRIVE.imovel1_antes) }
       ]
     }
   ]
 };
 </script>
+<!-- ===================================================== -->
 
 <header class="wrap topbar">
   <a class="brand" href="#">Seu Imóvel em Movimento</a>
-  <button class="theme-btn" id="themeToggle" type="button">Modo escuro</button>
+  <button class="theme-btn" id="themeToggle" type="button">Tema</button>
 </header>
 
 <main>
@@ -514,7 +559,7 @@ const CONFIG = {
     <div>
       <h1>Transforme as fotos do seu Airbnb em vídeos que multiplicam suas reservas.</h1>
       <p class="sub">Sem equipe de filmagem, sem visitas ao imóvel e sem precisar sair de casa. Pegamos as suas fotos atuais e criamos tours virtuais cinematográficos prontos para Instagram, WhatsApp e anúncios.</p>
-      <a class="btn" data-wa="msgPrevia" href="#">Quero uma Prévia Grátis do Meu Imóvel</a>
+      <a class="btn" data-wa="msgPrevia">Quero uma Prévia Grátis do Meu Imóvel</a>
       <p class="note">O vídeo roda automaticamente na tela. Toque em "Ver fotos" para abrir as fotos originais do imóvel.</p>
     </div>
     <div class="phone">
@@ -527,17 +572,17 @@ const CONFIG = {
     <p>Foto parada some no feed. Imóvel em movimento faz o hóspede parar e imaginar a estadia.</p>
     <div class="grid3">
       <div class="card">
-        <div class="icon">01</div>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <h3>Mais atenção no feed</h3>
         <p>Imóveis em movimento retêm 3x mais atenção do que fotos estáticas.</p>
       </div>
       <div class="card">
-        <div class="icon">02</div>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></div>
         <h3>Custo zero de deslocamento</h3>
         <p>Não precisamos ir até a sua casa ou pousada. Usamos as fotos que você já tem no anúncio.</p>
       </div>
       <div class="card">
-        <div class="icon">03</div>
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
         <h3>Entrega rápida (48h)</h3>
         <p>Receba seus vídeos editados, com trilha sonora e prontos para postar no Reels, TikTok e enviar no WhatsApp para hóspedes.</p>
       </div>
@@ -547,7 +592,7 @@ const CONFIG = {
   <section class="wrap work">
     <h2>Vídeos em reprodução e aba de fotos</h2>
     <p>O vídeo reproduz automaticamente sem linha divisória. Clique em "Ver fotos" para conferir as fotos originais do imóvel.</p>
-    <div class="grid2" id="portfolio"></div>
+    <div class="grid3" id="portfolio"></div>
   </section>
 
   <section class="wrap">
@@ -559,46 +604,42 @@ const CONFIG = {
     </div>
   </section>
 
-  <section class="wrap prices" id="precos">
+  <section class="wrap prices">
     <h2>Pacotes e preços</h2>
     <div class="grid3">
       <div class="card">
         <h3>Pacote Essencial</h3>
-        <p>Ideal para destacar o anúncio no WhatsApp e redes.</p>
-        <div class="price" data-cfg="precoEssencial">R$ 97</div>
+        <p>Ideal para destacar o anúncio.</p>
+        <div class="price" data-cfg="precoEssencial"></div>
         <ul>
-          <li>1 vídeo de apresentação de 15 a 20 segundos (até 3 ambientes animados)</li>
+          <li>1 vídeo tour de 15 a 20 segundos (3 ambientes animados)</li>
           <li>Formato vertical para Reels e WhatsApp</li>
           <li>Trilha sonora profissional</li>
-          <li>Entrega em até 48 horas</li>
         </ul>
-        <a class="btn ghost" data-wa="msgEssencial" href="#">Solicitar Pacote Essencial</a>
+        <a class="btn ghost" data-wa="msgEssencial">Solicitar Pacote Essencial</a>
       </div>
-
       <div class="card hot">
         <span class="badge">Mais vendido</span>
         <h3>Pacote Completo</h3>
-        <p>Tour completo mais corte curto para anúncios e Stories.</p>
-        <div class="price" data-cfg="precoCompleto">R$ 197</div>
+        <p>Tour completo mais cortes para anunciar.</p>
+        <div class="price" data-cfg="precoCompleto"></div>
         <ul>
-          <li>1 vídeo tour completo de 30 a 45 segundos (até 6 ambientes)</li>
-          <li>1 corte curto de 15 segundos para anúncios e Stories</li>
-          <li>Legendas discretas em cada ambiente</li>
-          <li>Entrega prioritária em até 48 horas</li>
+          <li>1 vídeo tour completo de 45 segundos (até 7 ambientes animados)</li>
+          <li>2 cortes curtos de 15s para anúncios e Stories</li>
+          <li>Legendas discretas nos ambientes</li>
+          <li>Entrega prioritária</li>
         </ul>
-        <a class="btn" data-wa="msgCompleto" href="#">Solicitar Pacote Completo</a>
+        <a class="btn" data-wa="msgCompleto">Solicitar Pacote Completo</a>
       </div>
-
       <div class="card">
         <h3>Anfitrião Pro</h3>
-        <p>Para anfitriões com 3 ou mais imóveis.</p>
-        <div class="price" style="font-size: 1.5rem;" data-cfg="precoPro">Sob consulta</div>
+        <p>Para quem tem mais de 2 imóveis.</p>
+        <div class="price" style="font-size: 1.5rem;">Sob consulta</div>
         <ul>
           <li>Pacote personalizado para vários anúncios</li>
           <li>Desconto progressivo por imóvel</li>
-          <li>Padrão visual para celular, WhatsApp e Instagram</li>
         </ul>
-        <a class="btn ghost" data-wa="msgPro" href="#">Falar no WhatsApp</a>
+        <a class="btn ghost" data-wa="msgPro">Falar no WhatsApp</a>
       </div>
     </div>
   </section>
@@ -606,53 +647,49 @@ const CONFIG = {
   <section class="wrap">
     <div class="free">
       <h2>Ainda na dúvida? Eu faço 1 vídeo de 15 segundos do seu imóvel de graça antes de você fechar qualquer pacote.</h2>
-      <a class="btn" data-wa="msgLink" href="#">Enviar Link do Meu Airbnb Agora</a>
+      <a class="btn" data-wa="msgLink">Enviar Link do Meu Airbnb Agora</a>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
+  <a data-ig href="#">Instagram</a>
   <a data-wa="msgPrevia" href="#">WhatsApp</a>
 </footer>
 
-<a class="wa" data-wa="msgPrevia" href="#">WhatsApp</a>
+<a class="wa" data-wa="msgPrevia" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+</a>
 
 <script>
 const root = document.documentElement;
 const themeBtn = document.getElementById("themeToggle");
-
-function updateThemeLabel() {
-  const isDark = root.getAttribute("data-theme") === "dark";
-  themeBtn.textContent = isDark ? "Modo claro" : "Modo escuro";
-}
-
 themeBtn.addEventListener("click", () => {
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  updateThemeLabel();
+  const isDark = getComputedStyle(root).backgroundColor === "rgb(20, 22, 27)" || root.getAttribute("data-theme") === "dark";
+  root.setAttribute("data-theme", isDark ? "light" : "dark");
 });
 
-updateThemeLabel();
-
+const wa = key => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG[key] || "")}`;
 document.querySelectorAll("[data-wa]").forEach(a => {
-  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG[a.dataset.wa] || "")}`;
+  a.href = wa(a.dataset.wa);
   a.target = "_blank";
   a.rel = "noopener";
 });
-
 document.querySelectorAll("[data-cfg]").forEach(el => {
-  if (CONFIG[el.dataset.cfg]) el.textContent = CONFIG[el.dataset.cfg];
+  el.textContent = CONFIG[el.dataset.cfg] || "";
 });
-
-document.getElementById("igLink").href = CONFIG.instagram;
+document.querySelectorAll("[data-ig]").forEach(a => {
+  a.href = CONFIG.instagram;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
 
 function renderVideoView(el, item, wide) {
   if (wide) el.classList.add("wide");
 
   el.innerHTML = `
     <span class="badge-live">Vídeo em reprodução</span>
-    <video src="${item.video}" poster="${item.poster || ""}" autoplay muted loop playsinline preload="metadata"></video>
+    <video src="${item.videoLocal}" poster="${item.poster || ""}" autoplay muted loop playsinline preload="metadata"></video>
     <button class="photos-tab-btn" type="button">Ver fotos</button>
   `;
 
@@ -660,6 +697,16 @@ function renderVideoView(el, item, wide) {
   if (video) {
     const p = video.play();
     if (p && p.catch) p.catch(() => {});
+    video.addEventListener("error", () => {
+      el.innerHTML = `
+        <div class="fail">
+          <p>Não foi possível carregar o vídeo local aqui.</p>
+          <a class="btn ghost" href="${view(item.depoisDrive)}" target="_blank" rel="noopener">Abrir vídeo no Google Drive</a>
+        </div>
+        <button class="photos-tab-btn" type="button">Ver fotos</button>
+      `;
+      el.querySelector(".photos-tab-btn").addEventListener("click", () => renderPhotosView(el, item, wide));
+    });
   }
 
   el.querySelector(".photos-tab-btn").addEventListener("click", () => renderPhotosView(el, item, wide));
@@ -667,7 +714,8 @@ function renderVideoView(el, item, wide) {
 
 function renderPhotosView(el, item, wide) {
   if (wide) el.classList.add("wide");
-  const listaFotos = (item.fotos && item.fotos.length ? item.fotos : [{ label: "Foto", src: item.poster }]).slice(0, 4);
+
+  const listaFotos = (item.fotos && item.fotos.length ? item.fotos : [{ label: "Foto", src: item.poster, fallback: "" }]).slice(0, 4);
 
   el.innerHTML = `
     <div class="photo-drawer">
@@ -678,13 +726,21 @@ function renderPhotosView(el, item, wide) {
       <div class="photo-grid">
         ${listaFotos.map(f => `
           <div class="photo-card">
-            <img src="${f.src}" alt="${f.label || "Foto"}" loading="lazy">
+            <img src="${f.src}" data-fallback="${f.fallback || ""}" alt="${f.label || "Foto"}" loading="lazy">
             <span>${f.label || "Foto"}</span>
           </div>
         `).join("")}
       </div>
     </div>
   `;
+
+  el.querySelectorAll(".photo-card img").forEach(img => {
+    img.addEventListener("error", () => {
+      if (img.dataset.fallback && img.src !== img.dataset.fallback) {
+        img.src = img.dataset.fallback;
+      }
+    });
+  });
 
   el.querySelector(".back-btn").addEventListener("click", () => renderVideoView(el, item, wide));
 }
