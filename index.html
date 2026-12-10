@@ -15,6 +15,7 @@
       --muted: #5B6678;
       --line: #E7E3DA;
       --accent: #FF385C;
+      --gold: #D97706;
       --font-d: 'Fraunces', Georgia, serif;
       --font-b: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
@@ -44,6 +45,8 @@
 
     html {
       scroll-behavior: smooth;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     body {
@@ -60,12 +63,12 @@
     }
 
     h1 {
-      font-size: clamp(2.1rem, 7vw, 3.5rem);
+      font-size: clamp(2.1rem, 8vw, 3.6rem);
       max-width: 16ch;
     }
 
     h2 {
-      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-size: clamp(1.7rem, 5.5vw, 2.5rem);
       margin-bottom: 0.5rem;
     }
 
@@ -90,8 +93,7 @@
       justify-content: space-between;
       gap: 12px;
       padding-top: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
     }
 
     .brand {
@@ -112,7 +114,7 @@
     }
 
     section {
-      padding: 56px 0;
+      padding: 60px 0;
     }
 
     .btn {
@@ -128,6 +130,11 @@
       text-decoration: none;
       border: 0;
       cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
     }
 
     .btn.ghost {
@@ -136,16 +143,21 @@
       border: 1.5px solid var(--ink);
     }
 
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
     .hero {
       display: grid;
-      gap: 32px;
+      gap: 36px;
       align-items: center;
       padding-top: 32px;
     }
 
     .hero p.sub {
-      font-size: 1.06rem;
-      margin: 16px 0 22px;
+      font-size: 1.08rem;
+      margin: 18px 0 24px;
       max-width: 48ch;
     }
 
@@ -160,69 +172,73 @@
       }
     }
 
+    /* Moldura celular e player em vídeo contínuo sem linha divisória */
     .phone {
-      width: min(295px, 82vw);
+      width: min(295px, 80vw);
       margin: 0 auto;
       border: 9px solid #1E293B;
-      border-radius: 36px;
+      border-radius: 38px;
       overflow: hidden;
       background: #000000;
-      box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.4);
+      box-shadow: 0 30px 60px -25px rgba(30, 41, 59, 0.45);
     }
 
-    .media-box {
+    .media-frame {
       position: relative;
       aspect-ratio: 9 / 16;
       overflow: hidden;
       background: #0F172A;
     }
 
-    .media-box.wide {
+    .media-frame.wide {
       aspect-ratio: 4 / 3;
       border-radius: 16px;
     }
 
-    .media-box video {
+    .media-frame video,
+    .media-frame iframe {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border: 0;
       display: block;
+      background: #000000;
     }
 
-    .tag {
+    .badge-live {
       position: absolute;
       top: 12px;
       left: 12px;
+      z-index: 3;
       padding: 5px 11px;
       border-radius: 999px;
-      font: 700 0.74rem var(--font-b);
+      font: 700 0.72rem var(--font-b);
       background: rgba(255, 255, 255, 0.92);
       color: #1E293B;
-      z-index: 2;
       pointer-events: none;
     }
 
-    .photo-btn {
+    .photos-tab-btn {
       position: absolute;
       left: 50%;
       bottom: 14px;
       transform: translateX(-50%);
       z-index: 4;
       min-height: 40px;
-      padding: 0 16px;
+      padding: 0 18px;
       border-radius: 999px;
       border: 0;
       background: var(--accent);
       color: #FFFFFF;
-      font: 700 0.82rem var(--font-b);
+      font: 700 0.84rem var(--font-b);
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
-    .before-panel {
+    .photo-drawer {
       position: absolute;
       inset: 0;
       z-index: 5;
@@ -234,7 +250,7 @@
       overflow-y: auto;
     }
 
-    .before-top {
+    .drawer-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -244,9 +260,9 @@
       color: var(--ink);
     }
 
-    .back-video-btn {
+    .back-btn {
       min-height: 34px;
-      padding: 0 12px;
+      padding: 0 13px;
       border-radius: 999px;
       border: 0;
       background: #1E293B;
@@ -256,33 +272,33 @@
       white-space: nowrap;
     }
 
-    .before-grid {
+    .photo-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       flex: 1;
     }
 
-    .before-thumb {
+    .photo-card {
       position: relative;
       border-radius: 10px;
       overflow: hidden;
       background: #0F172A;
-      min-height: 90px;
+      min-height: 88px;
     }
 
-    .before-thumb img {
+    .photo-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .before-thumb span {
+    .photo-card span {
       position: absolute;
       left: 6px;
       bottom: 6px;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.82);
       color: #FFFFFF;
@@ -290,44 +306,84 @@
       font-weight: 700;
     }
 
-    .grid2, .grid3 {
+    .fail {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .fail .btn {
+      min-height: 42px;
+      font-size: 0.82rem;
+      padding: 0 16px;
+    }
+
+    .grid3 {
       display: grid;
       gap: 16px;
-      margin-top: 24px;
+      margin-top: 28px;
     }
 
     @media (min-width: 760px) {
-      .grid2 { grid-template-columns: repeat(2, 1fr); }
-      .grid3 { grid-template-columns: repeat(3, 1fr); }
+      .grid3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 22px;
+      padding: 24px;
     }
 
     .icon {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       background: color-mix(in srgb, var(--accent) 12%, transparent);
       color: var(--accent);
       display: grid;
       place-items: center;
-      margin-bottom: 12px;
-      font-weight: 700;
+      margin-bottom: 14px;
     }
 
-    .work .card { padding: 14px; }
-    .work h3 { margin: 12px 6px 2px; }
-    .work p { margin: 0 6px 6px; font-size: 0.92rem; }
+    .icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .work .card {
+      padding: 14px;
+    }
+
+    .work h3 {
+      margin: 12px 6px 2px;
+    }
+
+    .work p {
+      margin: 0 6px 6px;
+      font-size: 0.92rem;
+    }
 
     .steps {
       display: grid;
       gap: 0;
-      margin-top: 22px;
+      margin-top: 26px;
       counter-reset: step-counter;
     }
 
@@ -335,320 +391,13 @@
       display: grid;
       grid-template-columns: 44px 1fr;
       gap: 16px;
-      padding: 18px 0;
+      padding: 20px 0;
       border-top: 1px solid var(--line);
     }
 
     .step::before {
       counter-increment: step-counter;
       content: counter(step-counter);
-      font: 700 1.5rem var(--font-d);
+      font: 700 1.6rem var(--font-d);
       color: var(--accent);
     }
-
-    .prices .card {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .prices .card.hot {
-      border: 2px solid var(--accent);
-    }
-
-    .badge {
-      align-self: flex-start;
-      background: var(--accent);
-      color: #FFFFFF;
-      font: 700 0.76rem var(--font-b);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .price {
-      font: 700 2rem var(--font-d);
-      color: var(--ink);
-    }
-
-    .card ul {
-      padding-left: 1.1rem;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .card li { margin: 6px 0; }
-
-    .free {
-      background: #1E293B;
-      color: #FFFFFF;
-      border-radius: 24px;
-      padding: 40px 24px;
-      text-align: center;
-    }
-
-    .free h2 {
-      max-width: 24ch;
-      margin: 0 auto 20px;
-      color: #FFFFFF;
-    }
-
-    .free .btn {
-      width: 100%;
-      max-width: 360px;
-    }
-
-    footer {
-      padding: 32px 0 96px;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-
-    footer a {
-      color: var(--ink);
-      margin: 0 12px;
-    }
-
-    .wa {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: #25D366;
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-      z-index: 20;
-    }
-  </style>
-</head>
-<body>
-
-<script>
-const CONFIG = {
-  whatsapp: "5511999999999", // Troque pelo seu DDI + DDD + número
-  instagram: "https://instagram.com/seuperfil",
-  precoEssencial: "R$ 97",
-  precoCompleto: "R$ 167",
-  precoPro: "Sob consulta",
-  msgPrevia: "Olá! Vi seu site e quero pedir uma prévia grátis de 15s do meu imóvel no Airbnb. Meu anúncio: ",
-  msgEssencial: "Olá! Quero solicitar o Pacote Essencial (R$ 97).",
-  msgCompleto: "Olá! Quero solicitar o Pacote Completo (R$ 167).",
-  msgPro: "Olá! Tenho mais de 2 imóveis e quero falar sobre o Pacote Anfitrião Pro.",
-  msgLink: "Olá! Segue o link do meu Airbnb para a amostra grátis de 15s: ",
-  pares: [
-    {
-      nome: "Imóvel 1 — Ambientes Integrados",
-      desc: "Vídeo rodando em movimento. Clique em \"Ver fotos (Antes)\" para conferir as fotos originais.",
-      video: "./video-depois.mp4",
-      poster: "./foto-antes01.jpg",
-      fotosAntes: [
-        { label: "Foto 1", src: "./foto-antes01.jpg" },
-        { label: "Foto 2", src: "./foto-antes02.jpg" },
-        { label: "Foto 3", src: "./foto-antes03.jpg" },
-        { label: "Foto 4", src: "./vista_01.avif" }
-      ]
-    },
-    {
-      nome: "Imóvel 2 — Vista, Varanda e Áreas",
-      desc: "Vídeo rodando em movimento. Clique em \"Ver fotos (Antes)\" para conferir as fotos originais.",
-      video: "./video-depois.mp4",
-      poster: "./vista_01.avif",
-      fotosAntes: [
-        { label: "Vista", src: "./vista_01.avif" },
-        { label: "Varanda", src: "./varanda_01.avif" },
-        { label: "Sala", src: "./salaestar_01.avif" },
-        { label: "Quarto", src: "./quarto_01.avif" }
-      ]
-    }
-  ]
-};
-</script>
-
-<header class="wrap topbar">
-  <a class="brand" href="#">Seu Imóvel em Movimento</a>
-  <button class="theme-btn" id="themeToggle" type="button">Tema</button>
-</header>
-
-<main>
-  <section class="wrap hero">
-    <div>
-      <h1>Transforme as fotos do seu Airbnb em vídeos que multiplicam suas reservas.</h1>
-      <p class="sub">Sem equipe de filmagem, sem visitas ao imóvel e sem precisar sair de casa. Pegamos as suas fotos atuais e criamos tours virtuais cinematográficos prontos para Instagram, WhatsApp e anúncios.</p>
-      <a class="btn" data-wa="msgPrevia" href="#">Quero uma Prévia Grátis do Meu Imóvel</a>
-      <p class="note">O vídeo roda automaticamente na tela. Toque em "Ver fotos (Antes)" para comparar com as fotos originais do imóvel.</p>
-    </div>
-    <div class="phone">
-      <div class="media-box" id="heroMedia"></div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <h2>Por que vídeo vende mais</h2>
-    <p>Foto parada some no feed. Imóvel em movimento faz o hóspede parar e imaginar a estadia.</p>
-    <div class="grid3">
-      <div class="card">
-        <div class="icon">01</div>
-        <h3>Mais atenção no feed</h3>
-        <p>Imóveis em movimento retêm 3x mais atenção do que fotos estáticas.</p>
-      </div>
-      <div class="card">
-        <div class="icon">02</div>
-        <h3>Custo zero de deslocamento</h3>
-        <p>Não precisamos ir até a sua casa ou pousada. Usamos as fotos que você já tem no anúncio.</p>
-      </div>
-      <div class="card">
-        <div class="icon">03</div>
-        <h3>Entrega rápida (48h)</h3>
-        <p>Receba seus vídeos editados, com trilha sonora e prontos para postar no Reels, TikTok e enviar no WhatsApp para hóspedes.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap work">
-    <h2>Vídeos e fotos do antes</h2>
-    <p>O vídeo fica passando na tela e você pode clicar em "Ver fotos (Antes)" em cada card para abrir as fotos originais do imóvel.</p>
-    <div class="grid2" id="portfolio"></div>
-  </section>
-
-  <section class="wrap">
-    <h2>Como funciona</h2>
-    <div class="steps">
-      <div class="step"><div><h3>Envie seu anúncio</h3><p>Mande o link do seu anúncio no Airbnb (ou as melhores fotos).</p></div></div>
-      <div class="step"><div><h3>Aprove a amostra grátis</h3><p>Produzimos uma amostra gratuita de 15 segundos para você aprovar a qualidade.</p></div></div>
-      <div class="step"><div><h3>Escolha o pacote e receba</h3><p>Você escolhe o pacote ideal e recebe os vídeos finais em alta resolução (4K/1080p) em até 48 horas.</p></div></div>
-    </div>
-  </section>
-
-  <section class="wrap prices" id="precos">
-    <h2>Pacotes e preços</h2>
-    <div class="grid3">
-      <div class="card">
-        <h3>Pacote Essencial</h3>
-        <p>Ideal para destacar o anúncio no WhatsApp e redes.</p>
-        <div class="price" data-cfg="precoEssencial">R$ 97</div>
-        <ul>
-          <li>1 vídeo de apresentação de 15 a 20 segundos (até 3 ambientes animados)</li>
-          <li>Formato vertical para Reels e WhatsApp</li>
-          <li>Trilha sonora profissional</li>
-          <li>Entrega em até 48 horas</li>
-        </ul>
-        <a class="btn ghost" data-wa="msgEssencial" href="#">Solicitar Pacote Essencial</a>
-      </div>
-
-      <div class="card hot">
-        <span class="badge">Mais vendido</span>
-        <h3>Pacote Completo</h3>
-        <p>Tour completo mais corte curto para anúncios e Stories.</p>
-        <div class="price" data-cfg="precoCompleto">R$ 167</div>
-        <ul>
-          <li>1 vídeo tour completo de 30 a 45 segundos (até 6 ambientes)</li>
-          <li>1 corte curto de 15 segundos para anúncios e Stories</li>
-          <li>Legendas discretas em cada ambiente</li>
-          <li>Entrega prioritária em até 48 horas</li>
-        </ul>
-        <a class="btn" data-wa="msgCompleto" href="#">Solicitar Pacote Completo</a>
-      </div>
-
-      <div class="card">
-        <h3>Anfitrião Pro</h3>
-        <p>Para anfitriões com 3 ou mais imóveis.</p>
-        <div class="price" style="font-size: 1.5rem;" data-cfg="precoPro">Sob consulta</div>
-        <ul>
-          <li>Pacote personalizado para vários anúncios</li>
-          <li>Desconto progressivo por imóvel</li>
-          <li>Padrão visual para celular, WhatsApp e Instagram</li>
-        </ul>
-        <a class="btn ghost" data-wa="msgPro" href="#">Falar no WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="free">
-      <h2>Ainda na dúvida? Eu faço 1 vídeo de 15 segundos do seu imóvel de graça antes de você fechar qualquer pacote.</h2>
-      <a class="btn" data-wa="msgLink" href="#">Enviar Link do Meu Airbnb Agora</a>
-    </div>
-  </section>
-</main>
-
-<footer class="wrap">
-  <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
-  <a data-wa="msgPrevia" href="#">WhatsApp</a>
-</footer>
-
-<a class="wa" data-wa="msgPrevia" href="#">WhatsApp</a>
-
-<script>
-const root = document.documentElement;
-document.getElementById("themeToggle").addEventListener("click", () => {
-  root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-});
-
-document.querySelectorAll("[data-wa]").forEach(a => {
-  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG[a.dataset.wa] || "")}`;
-  a.target = "_blank";
-  a.rel = "noopener";
-});
-
-document.querySelectorAll("[data-cfg]").forEach(el => {
-  if (CONFIG[el.dataset.cfg]) el.textContent = CONFIG[el.dataset.cfg];
-});
-
-document.getElementById("igLink").href = CONFIG.instagram;
-
-function renderVideoBox(el, item, wide) {
-  if (wide) el.classList.add("wide");
-
-  el.innerHTML = `
-    <span class="tag">Vídeo em movimento</span>
-    <video src="${item.video}" poster="${item.poster || ""}" autoplay muted loop playsinline preload="metadata"></video>
-    <button class="photo-btn" type="button">Ver fotos (Antes)</button>
-  `;
-
-  const vid = el.querySelector("video");
-  if (vid) vid.play().catch(() => {});
-
-  el.querySelector(".photo-btn").addEventListener("click", () => openBeforePhotos(el, item, wide));
-}
-
-function openBeforePhotos(el, item, wide) {
-  const fotos = (item.fotosAntes && item.fotosAntes.length ? item.fotosAntes : [{ label: "Antes", src: item.poster }]).slice(0, 4);
-
-  el.innerHTML = `
-    <div class="before-panel">
-      <div class="before-top">
-        <span>Fotos originais (Antes)</span>
-        <button class="back-video-btn" type="button">← Voltar ao vídeo</button>
-      </div>
-      <div class="before-grid">
-        ${fotos.map(f => `
-          <div class="before-thumb">
-            <img src="${f.src}" alt="${f.label || "Antes"}" loading="lazy">
-            <span>${f.label || "Antes"}</span>
-          </div>
-        `).join("")}
-      </div>
-    </div>
-  `;
-
-  el.querySelector(".back-video-btn").addEventListener("click", () => renderVideoBox(el, item, wide));
-}
-
-renderVideoBox(document.getElementById("heroMedia"), CONFIG.pares[0], false);
-
-const port = document.getElementById("portfolio");
-CONFIG.pares.forEach(p => {
-  const card = document.createElement("div");
-  card.className = "card";
-  card.innerHTML = `<div class="media-box"></div><h3></h3><p></p>`;
-  card.querySelector("h3").textContent = p.nome;
-  card.querySelector("p").textContent = p.desc;
-  port.appendChild(card);
-  renderVideoBox(card.querySelector(".media-box"), p, true);
-});
-</script>
-</body>
-</html>
